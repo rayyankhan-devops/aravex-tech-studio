@@ -4,7 +4,16 @@ import React, { useState, use } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowUpRight, CheckCircle2, ChevronRight, Clock, Tag, BookOpen } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  ChevronRight,
+  FileText,
+  Download,
+  ExternalLink,
+  Clock,
+  CheckCircle2,
+} from 'lucide-react';
 import { COURSES_DATA } from '@/data/training';
 import { Card } from '@/components/common/Card';
 import { MagneticButton } from '@/components/common/MagneticButton';
@@ -25,219 +34,218 @@ export default function TrainingCourseDetailPage({ params }: TrainingDetailPageP
     notFound();
   }
 
-  const getCourseImage = (courseSlug: string) => {
-    switch (courseSlug) {
-      case 'artificial-intelligence':
-        return BRAND_ASSETS.generated.courseAi;
-      case 'web-development':
-        return BRAND_ASSETS.generated.courseWeb;
-      case 'mobile-development':
-        return BRAND_ASSETS.generated.courseMobile;
-      case 'devops-engineering':
-        return BRAND_ASSETS.generated.courseDevops;
-      case 'cloud-engineering':
-        return BRAND_ASSETS.generated.courseCloud;
-      case 'linux-system-administration':
-        return BRAND_ASSETS.generated.courseLinux;
-      case 'computer-networking':
-        return BRAND_ASSETS.generated.courseNetworking;
-      case 'git-and-github':
-        return BRAND_ASSETS.generated.courseGit;
-      case 'project-management':
-        return BRAND_ASSETS.generated.courseManagement;
-      default:
-        return BRAND_ASSETS.generated.trainingHero;
-    }
-  };
-
-  const courseSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Course',
-    name: course.title,
-    description: course.shortDescription || course.overview,
-    provider: {
-      '@type': 'Organization',
-      name: 'Antigravity',
-      url: 'https://aravextechstudio.com',
-    },
-    educationalCredentialAwarded: 'Industry Certificate of Completion',
-    timeRequired: course.duration,
-    hasCourseInstance: {
-      '@type': 'CourseInstance',
-      courseMode: 'Blended / Online & Hands-On Lab',
-      courseWorkload: course.duration,
-    },
-  };
+  const pdfUrl = `/pdfs/curriculum/${course.slug}.pdf`;
 
   return (
     <main className="min-h-screen bg-[#F7F7F5] dark:bg-charcoal-950 text-charcoal-900 dark:text-warmWhite transition-colors duration-300">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema) }}
-      />
-      {/* Breadcrumb Navigation */}
-      <div className="pt-16 sm:pt-18 pb-2.5 sm:pb-3 border-b border-gray-200 dark:border-graphite/40 bg-white dark:bg-charcoal-900/40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 text-xs font-sans text-gray-500 dark:text-slate-muted">
-          <Link href="/" className="hover:text-black dark:hover:text-white transition-colors">Home</Link>
-          <ChevronRight className="w-3.5 h-3.5" />
-          <Link href="/training" className="hover:text-black dark:hover:text-white transition-colors">Training</Link>
-          <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-gray-950 dark:text-white font-bold">{course.title}</span>
+      {/* Breadcrumb */}
+      <div className="pt-16 sm:pt-18 pb-2.5 border-b border-gray-200 dark:border-graphite/40 bg-white dark:bg-charcoal-900/40">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2 text-xs font-sans text-gray-500 dark:text-slate-muted min-w-0">
+            <Link href="/" className="hover:text-black dark:hover:text-white transition-colors">
+              Home
+            </Link>
+            <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+            <Link href="/training" className="hover:text-black dark:hover:text-white transition-colors">
+              Training
+            </Link>
+            <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+            <span className="text-gray-950 dark:text-white font-bold truncate">{course.title}</span>
+          </div>
+
+          <Link
+            href="/training"
+            className="inline-flex items-center gap-1.5 text-xs font-sans text-gray-500 dark:text-slate-400 hover:text-black dark:hover:text-white transition-colors font-semibold shrink-0"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>All Courses</span>
+          </Link>
         </div>
       </div>
 
-      {/* Hero Header */}
-      <section className="pt-4 pb-8 sm:pt-6 sm:pb-10 border-b border-gray-200 dark:border-graphite/40 bg-white dark:bg-charcoal-900/60">
+      {/* Clean 2-Column Hero */}
+      <section className="py-10 sm:py-12 border-b border-gray-200 dark:border-graphite/40 bg-white dark:bg-charcoal-900/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl">
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-3 sm:mb-4">
-              <span className="px-3 py-1 rounded-full text-xs font-sans bg-gray-100 dark:bg-charcoal-800 text-gray-800 dark:text-slate-300 border border-gray-200 dark:border-graphite/40 font-semibold">
-                {course.category}
-              </span>
-              <span className="px-3 py-1 rounded-full text-xs font-sans bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 font-bold">
-                {course.feePKR}
-              </span>
-              <span className="font-sans text-xs text-gray-500 dark:text-slate-muted font-bold">
-                {course.duration}
-              </span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="lg:col-span-7">
+              <div className="flex flex-wrap items-center gap-2.5 mb-3">
+                <span className="px-3 py-1 rounded-full text-xs font-sans bg-gray-100 dark:bg-charcoal-800 text-gray-800 dark:text-slate-300 border border-gray-200 dark:border-graphite/40 font-semibold">
+                  {course.category}
+                </span>
+                <span className="px-3 py-1 rounded-full text-xs font-sans bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 font-bold">
+                  {course.feePKR}
+                </span>
+                <span className="inline-flex items-center gap-1 text-xs font-sans text-gray-600 dark:text-slate-300 font-semibold">
+                  <Clock className="w-3.5 h-3.5 text-emerald-500" />
+                  <span>{course.duration}</span>
+                </span>
+              </div>
+
+              <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-gray-950 dark:text-white mb-3">
+                {course.title}
+              </h1>
+
+              <p className="text-sm sm:text-base text-gray-600 dark:text-slate-300 max-w-2xl mb-6 leading-relaxed">
+                {course.shortDescription}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <MagneticButton onClick={() => setModalOpen(true)} size="md" variant="primary">
+                  <span>Enroll Now</span>
+                  <ArrowUpRight className="w-4 h-4 ml-1" />
+                </MagneticButton>
+
+                <a
+                  href={pdfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-gray-100 dark:bg-charcoal-800 text-gray-900 dark:text-white border border-gray-200 dark:border-graphite/60 hover:border-emerald-500 transition-colors"
+                >
+                  <FileText className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  <span>View Curriculum PDF</span>
+                  <ExternalLink className="w-3.5 h-3.5 opacity-70" />
+                </a>
+
+                <a
+                  href={pdfUrl}
+                  download={`${course.slug}-curriculum.pdf`}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white dark:bg-charcoal-900 text-gray-700 dark:text-slate-200 border border-gray-200 dark:border-graphite/60 hover:border-emerald-500 transition-colors"
+                >
+                  <Download className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  <span>Download</span>
+                </a>
+              </div>
             </div>
 
-            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-gray-950 dark:text-white mb-3 sm:mb-4">
-              {course.title}
-            </h1>
-
-            <p className="text-sm sm:text-lg text-gray-700 dark:text-slate-300 font-normal leading-relaxed mb-5 sm:mb-6">
-              {course.shortDescription}
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-              <MagneticButton onClick={() => setModalOpen(true)} size="md" variant="primary">
-                <span>Enroll in Upcoming Cohort</span>
-                <ArrowUpRight className="w-4 h-4 ml-1" />
-              </MagneticButton>
-              <Link
-                href="/training"
-                className="inline-flex items-center gap-2 text-xs sm:text-sm font-sans text-gray-600 dark:text-slate-muted hover:text-black dark:hover:text-white transition-colors font-bold"
-              >
-                <ArrowLeft className="w-4 h-4" />
-                <span>All Courses</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* Practical Syllabus & Code Lab Showcase */}
-          <div className="mt-6 sm:mt-8 relative h-56 sm:h-80 md:h-[380px] lg:h-[420px] rounded-3xl overflow-hidden border border-gray-200 dark:border-graphite/50 shadow-2xl bg-charcoal-900">
-            <Image
-              src={course.image || getCourseImage(course.slug)}
-              alt={course.title}
-              fill
-              priority
-              className="object-cover object-center"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-            <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-white text-xs font-sans">
-              <span className="px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 font-medium">
-                {course.title} • Syllabus &amp; Lab Architecture
-              </span>
-              <span className="px-3 py-1.5 rounded-full bg-emerald-500/90 font-bold text-white self-start sm:self-auto">
-                Live Production Capstone Included
-              </span>
+            <div className="lg:col-span-5 relative h-56 sm:h-64 rounded-3xl overflow-hidden border border-gray-200 dark:border-graphite/50 shadow-xl bg-charcoal-900">
+              <Image
+                src={course.image || BRAND_ASSETS.generated.trainingHero}
+                alt={course.title}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover object-center"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Course Overview & Curriculum */}
-      <section className="py-8 sm:py-12 border-b border-gray-200 dark:border-graphite/40">
+      {/* Concise 4-Week Outline + PDF Action Card */}
+      <section className="py-10 sm:py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-            {/* Left Column: Overview, Outcomes, Curriculum */}
-            <div className="lg:col-span-7 flex flex-col gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Left 7 Cols: Scannable 4-Week Modules */}
+            <div className="lg:col-span-7 space-y-4">
               <div>
-                <h2 className="text-xl sm:text-2xl font-bold text-gray-950 dark:text-white mb-3">Course Overview</h2>
-                <p className="text-sm sm:text-base text-gray-800 dark:text-slate-200 leading-relaxed font-normal">
-                  {course.overview}
-                </p>
+                <span className="font-sans text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-bold block mb-1">
+                  SYLLABUS OUTLINE
+                </span>
+                <h2 className="text-xl sm:text-2xl font-black text-gray-950 dark:text-white">
+                  4-Week Structure
+                </h2>
               </div>
 
-              <div>
-                <h3 className="text-lg sm:text-xl font-bold text-gray-950 dark:text-white mb-3">What You Will Master</h3>
-                <div className="flex flex-col gap-2.5">
-                  {course.learningOutcomes.map((outcome) => (
-                    <div key={outcome} className="flex items-start gap-3 text-xs sm:text-sm text-gray-800 dark:text-slate-200">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-                      <span>{outcome}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* 4-Week Curriculum Breakdown */}
-              <div>
-                <h3 className="text-lg sm:text-xl font-bold text-gray-950 dark:text-white mb-4">Week-by-Week Syllabus</h3>
-                <div className="flex flex-col gap-3.5">
-                  {course.curriculum.map((module) => (
-                    <div
-                      key={module.week}
-                      className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-charcoal-900/60 border border-gray-200 dark:border-graphite/40 shadow-xs"
-                    >
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="font-sans text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
-                          {module.week}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {course.curriculum.map((module) => (
+                  <div
+                    key={module.week}
+                    className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-charcoal-900 border border-gray-200/90 dark:border-graphite/50 shadow-xs"
+                  >
+                    <span className="font-sans text-[11px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider block mb-1">
+                      {module.week}
+                    </span>
+                    <h3 className="text-sm sm:text-base font-bold text-gray-950 dark:text-white mb-2.5 leading-snug">
+                      {module.title}
+                    </h3>
+                    <div className="flex flex-wrap gap-1.5">
+                      {module.topics.slice(0, 3).map((t) => (
+                        <span
+                          key={t}
+                          className="px-2 py-0.5 rounded text-[11px] font-sans bg-gray-100 dark:bg-charcoal-800 text-gray-700 dark:text-slate-300"
+                        >
+                          {t}
                         </span>
-                        <BookOpen className="w-4 h-4 text-gray-400 dark:text-slate-muted" />
-                      </div>
-                      <h4 className="text-base font-bold text-gray-950 dark:text-white mb-2.5">
-                        {module.title}
-                      </h4>
-                      <div className="flex flex-wrap gap-2">
-                        {module.topics.map((t) => (
-                          <span
-                            key={t}
-                            className="px-2.5 py-1 rounded text-xs font-sans bg-gray-100 dark:bg-charcoal-800 text-gray-700 dark:text-slate-300 font-medium"
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
+                      ))}
                     </div>
-                  ))}
-                </div>
+                  </div>
+                ))}
               </div>
             </div>
 
-            {/* Right Column: Prerequisites & Cohort Details */}
-            <div className="lg:col-span-5 flex flex-col gap-6">
-              <Card>
-                <h3 className="text-lg font-bold text-gray-950 dark:text-white mb-4 pb-3 border-b border-gray-200 dark:border-graphite/40">
-                  Cohort Enrollment Details
-                </h3>
-
-                <div className="flex flex-col gap-3.5 text-xs font-sans">
+            {/* Right 5 Cols: Curriculum PDF Card + Cohort Info */}
+            <div className="lg:col-span-5 flex flex-col gap-5 lg:sticky lg:top-24">
+              {/* Click-to-Read PDF Card (Not open inline) */}
+              <div className="p-6 rounded-3xl bg-charcoal-950 text-white border border-graphite/60 shadow-xl">
+                <div className="flex items-start gap-4 mb-5">
+                  <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+                    <FileText className="w-6 h-6" />
+                  </div>
                   <div>
-                    <span className="text-gray-500 dark:text-slate-muted block mb-1 font-bold">Target Audience</span>
-                    <p className="text-gray-700 dark:text-slate-300 font-sans text-sm">{course.targetAudience}</p>
-                  </div>
-
-                  <div className="pt-3 border-t border-gray-200 dark:border-graphite/30">
-                    <span className="text-gray-500 dark:text-slate-muted block mb-1 font-bold">Prerequisites</span>
-                    <p className="text-gray-700 dark:text-slate-300 font-sans text-sm">{course.prerequisites}</p>
-                  </div>
-
-                  <div className="pt-3 border-t border-gray-200 dark:border-graphite/30 flex justify-between items-center">
-                    <span className="text-gray-500 dark:text-slate-muted font-bold">Course Fee</span>
-                    <span className="text-base font-bold text-emerald-600 dark:text-emerald-400">{course.feePKR}</span>
-                  </div>
-
-                  <div className="flex justify-between items-center">
-                    <span className="text-gray-500 dark:text-slate-muted font-bold">Batch Status</span>
-                    <span className="text-gray-900 dark:text-slate-200 font-semibold">{course.enrollmentStatus}</span>
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold block">
+                      OFFICIAL SYLLABUS PDF
+                    </span>
+                    <h3 className="text-lg font-bold text-white leading-snug mt-0.5">
+                      Full Course Curriculum
+                    </h3>
+                    <p className="text-xs text-slate-400 mt-1">
+                      Clean A4 PDF with weekly topics &amp; outcomes.
+                    </p>
                   </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-gray-200 dark:border-graphite/40">
+                <div className="grid grid-cols-2 gap-3">
+                  <a
+                    href={pdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
+                  >
+                    <span>Read PDF</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                  <a
+                    href={pdfUrl}
+                    download={`${course.slug}-curriculum.pdf`}
+                    className="py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
+                  >
+                    <span>Download</span>
+                    <Download className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </div>
+
+              {/* Compact Cohort Details */}
+              <Card>
+                <div className="flex flex-col gap-3 text-xs sm:text-sm">
+                  <div className="flex justify-between items-center">
+                    <span className="text-gray-500 dark:text-slate-400">Fee</span>
+                    <span className="font-bold text-emerald-600 dark:text-emerald-400">{course.feePKR}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-gray-500 dark:text-slate-400">Duration</span>
+                    <span className="font-semibold text-gray-900 dark:text-white">{course.duration}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-gray-500 dark:text-slate-400">Status</span>
+                    <span className="font-semibold text-gray-900 dark:text-white">{course.enrollmentStatus}</span>
+                  </div>
+                  <div className="pt-3 border-t border-gray-200 dark:border-graphite/30 space-y-2 text-xs text-gray-700 dark:text-slate-300">
+                    <div className="flex items-center gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                      <span>Hands-on labs &amp; capstone</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                      <span>Verified completion certificate</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-5 pt-4 border-t border-gray-200 dark:border-graphite/40">
                   <MagneticButton onClick={() => setModalOpen(true)} size="sm" variant="primary" className="w-full text-center">
-                    <span>Apply for Enrollment</span>
+                    <span>Enroll in Cohort</span>
                     <ArrowUpRight className="w-3.5 h-3.5 ml-1" />
                   </MagneticButton>
                 </div>
@@ -247,7 +255,6 @@ export default function TrainingCourseDetailPage({ params }: TrainingDetailPageP
         </div>
       </section>
 
-      {/* Enrollment Modal */}
       <EnrollmentModal
         course={course}
         isOpen={modalOpen}

@@ -7,7 +7,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     title: 'Aravex POS',
     tagline: 'Fast retail billing with offline durability and hardware support.',
     iconName: 'Store',
-    image: '/assets/generated/pos-terminal.png',
+    image: '/images/products/point-of-sale.jpg',
+    imageAlt: 'Aravex POS checkout screen on a touch terminal with cash drawer, barcode scanner and printed receipt',
     description:
       'A reliable retail point-of-sale system built for supermarkets, retail shops, and wholesale distributors. Handles high-speed barcode checkout, receipt printing, and works 100% offline.',
     status: 'Live',
@@ -48,7 +49,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     title: 'Aravex Inventory',
     tagline: 'Multi-warehouse stock tracking, purchase orders, and ledger reports.',
     iconName: 'Boxes',
-    image: '/assets/generated/inventory-warehouse.png',
+    image: '/images/products/inventory-mis.jpg',
+    imageAlt: 'Aravex Inventory stock list on a monitor beside a handheld scanner and labelled warehouse boxes',
     description:
       'Real-time stock management across multiple branches and warehouses. Track batch numbers, expiry dates, supplier purchase orders, and automated profit margins.',
     status: 'Live',
@@ -89,7 +91,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     title: 'Aravex School MIS',
     tagline: 'Campus administration, student admissions, attendance, and fee billing.',
     iconName: 'GraduationCap',
-    image: '/assets/generated/product-school.png',
+    image: '/images/products/school-management.jpg',
+    imageAlt: 'Aravex School MIS showing class attendance and exam results on a laptop, with a printed fee voucher',
     description:
       'A complete school management system covering student admissions, fee challans, biometric attendance, and exam gradebooks with parent SMS notifications.',
     status: 'Live',
@@ -130,7 +133,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     title: 'Aravex LMS',
     tagline: 'Online courses, video streaming, quizzes, and automated certificates.',
     iconName: 'BookOpen',
-    image: '/assets/generated/product-lms.png',
+    image: '/images/products/learning-management.jpg',
+    imageAlt: 'Aravex LMS playing a video lesson on a laptop, with a framed course certificate',
     description:
       'An interactive learning platform for academies and training institutes with DRM video streaming, student quizzes, and verifiable certificates.',
     status: 'Demo',
@@ -171,7 +175,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     title: 'Aravex Libri',
     tagline: 'Barcode book issues, ISBN cataloging, and late fee tracking.',
     iconName: 'Library',
-    image: '/assets/generated/product-library.png',
+    image: '/images/products/library-management.jpg',
+    imageAlt: 'Aravex Libri book issue screen on a library desk with a barcode scanner and stacked books',
     description:
       'Effortless library management for schools, colleges, and reading clubs. Auto-fills book metadata via ISBN, tracks book loans, and calculates late fines.',
     status: 'Demo',
@@ -212,7 +217,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     title: 'Aravex TimeTrack',
     tagline: 'Biometric employee attendance, shift rosters, and payroll exports.',
     iconName: 'UserCheck',
-    image: '/assets/generated/product-attendance.png',
+    image: '/images/products/attendance-management.jpg',
+    imageAlt: 'Aravex TimeTrack fingerprint and face check-in terminal beside the staff attendance list',
     description:
       'Connects directly to ZKTeco and Hikvision biometric devices across branches to automate attendance tracking, late fines, overtime, and payroll timesheets.',
     status: 'Live',
@@ -253,7 +259,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     title: 'Aravex Workspace',
     tagline: 'IT asset tracking, petty cash management, and internal requests.',
     iconName: 'Building2',
-    image: '/assets/generated/product-office.png',
+    image: '/images/products/office-management.jpg',
+    imageAlt: 'Aravex Workspace petty cash and repair tickets on a laptop, with a phone showing a scanned asset tag',
     description:
       'Centralize everyday company operations in one portal. Track IT hardware, manage petty cash requests with receipt uploads, and handle internal tickets.',
     status: 'In Development',
@@ -294,7 +301,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     title: 'Aravex Invoicely',
     tagline: 'Professional PDF invoices, payment links, and accounts receivable.',
     iconName: 'Receipt',
-    image: '/assets/generated/product-billing.png',
+    image: '/images/products/billing-invoicing.jpg',
+    imageAlt: 'Aravex Invoicely invoice on a laptop, with the paid confirmation on a phone and a printed invoice',
     description:
       'A clean billing suite for agencies and consultants. Create branded PDF invoices, accept bank and card payments, and automate payment reminders.',
     status: 'Live',
@@ -335,7 +343,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     title: 'Aravex MediFlow',
     tagline: 'Patient appointments, digital records (EMR), and prescription printing.',
     iconName: 'Stethoscope',
-    image: '/assets/generated/clinic-emr.png',
+    image: '/images/products/clinic-management.jpg',
+    imageAlt: 'Aravex MediFlow patient record and token queue on a clinic monitor, with a printed prescription',
     description:
       'A lightweight clinic software for doctors and specialists. Manage patient queues, log digital medical histories, and print clean prescriptions in seconds.',
     status: 'In Development',
@@ -376,7 +385,8 @@ export const PRODUCTS_DATA: ProductItem[] = [
     title: 'Aravex DineOS',
     tagline: 'Floor table management, kitchen tickets (KOT), and quick billing.',
     iconName: 'UtensilsCrossed',
-    image: '/assets/generated/product-restaurant.png',
+    image: '/images/products/restaurant-management.jpg',
+    imageAlt: 'Aravex DineOS table map and order on a touch screen, with a printed kitchen ticket',
     description:
       'Fast restaurant software linking floor tables, waiter tablets, kitchen display screens (KDS), and the cashier counter for smooth order flow.',
     status: 'Demo',

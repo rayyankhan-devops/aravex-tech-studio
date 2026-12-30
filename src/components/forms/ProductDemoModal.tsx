@@ -23,6 +23,7 @@ import {
 import { ProductItem } from '@/types';
 import { WhatsAppIcon } from '@/components/common/SocialIcons';
 import { PAYMENT_ACCOUNTS } from '@/lib/paymentConfig';
+import { prepareReceipt, revealAlert } from '@/lib/receiptUpload';
 
 interface ProductDemoModalProps {
   product: ProductItem | null;
@@ -59,6 +60,7 @@ export function ProductDemoModal({
   const [screenshotFile, setScreenshotFile] = useState<File | null>(null);
   const [screenshotPreview, setScreenshotPreview] = useState<string | null>(null);
   const [screenshotBase64, setScreenshotBase64] = useState<string>('');
+  const [screenshotName, setScreenshotName] = useState('');
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -85,27 +87,17 @@ export function ProductDemoModal({
     setTimeout(() => setCopiedField(null), 2000);
   };
 
-  const processSelectedFile = (file: File) => {
+  const processSelectedFile = async (file: File) => {
     setErrorMsg(null);
-
-    if (file.size > 10 * 1024 * 1024) {
-      setErrorMsg('Receipt screenshot must be under 10MB.');
-      return;
+    try {
+      const receipt = await prepareReceipt(file);
+      setScreenshotFile(file);
+      setScreenshotName(receipt.name);
+      setScreenshotBase64(receipt.dataUrl);
+      setScreenshotPreview(file.type.startsWith('image/') ? receipt.dataUrl : null);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'We could not read that file. Please try another.');
     }
-
-    setScreenshotFile(file);
-
-    const reader = new FileReader();
-    reader.onload = () => {
-      const result = reader.result as string;
-      setScreenshotBase64(result);
-      if (file.type.startsWith('image/')) {
-        setScreenshotPreview(result);
-      } else {
-        setScreenshotPreview(null);
-      }
-    };
-    reader.readAsDataURL(file);
   };
 
   const handleFileDrop = (e: React.DragEvent) => {
@@ -176,7 +168,7 @@ export function ProductDemoModal({
       const generatedKey = `ARVX-${product.id.slice(0, 3).toUpperCase()}-30K-${Math.floor(1000 + Math.random() * 9000)}-LIFETIME`;
       const selectedAccount = PAYMENT_ACCOUNTS.find((a) => a.id === selectedAccountId) || PAYMENT_ACCOUNTS[0];
 
-      await fetch('/api/contact', {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -192,9 +184,9 @@ export function ProductDemoModal({
           preferredContact: formData.phone ? `WhatsApp (${formData.phone.trim()})` : 'Email',
           transactionId: mode === 'buy' ? transactionId.trim() : '',
           screenshotBase64: mode === 'buy' ? screenshotBase64 : '',
-          screenshotName: mode === 'buy' ? screenshotFile?.name || 'receipt.png' : '',
+          screenshotName: mode === 'buy' ? screenshotName || 'receipt.png' : '',
           orderId: generatedOrderId,
-          licenseKey: generatedKey,
+          licenseKey: mode === 'buy' ? generatedKey : '',
           paymentAccount: mode === 'buy' ? `${selectedAccount.name} (${selectedAccount.title})` : '',
           deploymentModel: deploymentModel === 'onpremise' ? 'Local Desktop Offline' : 'Cloud Multi-Branch',
           description:
@@ -222,6 +214,11 @@ Email: ${formData.email.trim()}
 City / Notes: ${formData.city.trim() || 'N/A'}`,
         }),
       });
+
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(`${result.error || 'Your request was not sent.'} Please try again in a minute, or message us on WhatsApp.`);
+      }
 
       setOrderReceipt({
         orderId: generatedOrderId,
@@ -271,7 +268,7 @@ City / Notes: ${formData.city.trim() || 'N/A'}`,
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 15 }}
           transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] as const }}
-          className="relative w-full max-w-xl bg-white dark:bg-charcoal-900 border border-gray-200 dark:border-graphite/70 rounded-3xl shadow-2xl overflow-hidden z-10 my-4"
+          className="relative w-full max-w-xl bg-white dark:bg-charcoal-900 border border-gray-200 dark:border-graphite/70 rounded-3xl shadow-2xl overflow-hidden z-10 my-auto [@media(min-height:640px)]:flex [@media(min-height:640px)]:flex-col [@media(min-height:640px)]:max-h-[calc(100dvh-1.5rem)]"
         >
           {/* Top Theodore Brand Accent Ribbon */}
           <div className="h-1.5 w-full bg-gradient-to-r from-emerald-500 via-teal-400 via-cyan-400 to-amber-400" />
@@ -361,9 +358,9 @@ City / Notes: ${formData.city.trim() || 'N/A'}`,
           )}
 
           {/* Modal Content Body */}
-          <div className="p-5 sm:p-6 max-h-[72vh] overflow-y-auto">
+          <div className="p-5 sm:p-6 max-h-[72vh] overflow-y-auto overscroll-contain [@media(min-height:640px)]:max-h-none [@media(min-height:640px)]:flex-1 [@media(min-height:640px)]:min-h-0">
             {errorMsg && (
-              <div className="mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-400 text-xs flex items-start gap-2">
+              <div ref={revealAlert} role="alert" className="mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-400 text-xs flex items-start gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{errorMsg}</span>
               </div>
@@ -725,7 +722,7 @@ City / Notes: ${formData.city.trim() || 'N/A'}`,
                               Click to choose receipt screenshot or drag &amp; drop
                             </p>
                             <p className="text-[10px] text-gray-500 dark:text-slate-400 mt-0.5">
-                              Supports JPG, PNG, WEBP, or PDF (up to 10MB)
+                              Supports JPG, PNG, WEBP, or PDF (PDF up to 3 MB)
                             </p>
                           </div>
                         ) : (
@@ -904,19 +901,21 @@ City / Notes: ${formData.city.trim() || 'N/A'}`,
                 </div>
 
                 <span className="font-mono text-[10px] uppercase font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                  {mode === 'buy' ? 'Payment Proof Recorded • Under Verification' : 'Demo Scheduled'}
+                  {mode === 'buy' ? 'Payment Proof Recorded • Under Verification' : 'Demo Request Received'}
                 </span>
 
                 <h3 className="text-xl font-black text-gray-950 dark:text-white mt-2 mb-1">
-                  {mode === 'buy' ? 'Order & Payment Submitted!' : 'Walkthrough Confirmed!'}
+                  {mode === 'buy' ? 'Order & Payment Submitted!' : 'Thanks, we got your request.'}
                 </h3>
 
                 <p className="text-xs text-gray-600 dark:text-slate-300 mb-4">
-                  Thank you, <strong className="text-gray-900 dark:text-white">{formData.fullName}</strong>. Your license order and payment proof for{' '}
-                  <strong className="text-gray-900 dark:text-white">{product.title}</strong> have been recorded in our ledger.
+                  Thank you, <strong className="text-gray-900 dark:text-white">{formData.fullName}</strong>.{' '}
+                  {mode === 'buy' ? 'Your license order and payment proof for' : 'We will contact you to arrange a live demo of'}{' '}
+                  <strong className="text-gray-900 dark:text-white">{product.title}</strong>
+                  {mode === 'buy' ? ' have been received.' : '.'}
                 </p>
 
-                {orderReceipt && (
+                {orderReceipt && mode === 'buy' && (
                   <div className="p-3.5 rounded-xl bg-gray-50 dark:bg-charcoal-950 border border-gray-200 dark:border-graphite/40 text-xs font-mono text-left mb-4 space-y-1.5">
                     <div className="flex justify-between border-b border-gray-200 dark:border-graphite/20 pb-1">
                       <span className="text-gray-500">Order ID:</span>
@@ -947,8 +946,10 @@ City / Notes: ${formData.city.trim() || 'N/A'}`,
 
                 <div className="flex flex-col sm:flex-row gap-2.5 w-full">
                   <a
-                    href={`https://wa.me/+923249906944?text=${encodeURIComponent(
-                      `Hello Aravex Tech Studio, I have purchased a commercial license for ${product.title} for PKR 30,000 (Order ID: ${orderReceipt?.orderId || 'NEW'}, Trx ID: ${orderReceipt?.transactionId || 'N/A'}). My store name is ${formData.company}.`
+                    href={`https://wa.me/923249906944?text=${encodeURIComponent(
+                      mode === 'demo'
+                        ? `Hello Aravex Tech Studio, I have requested a live demo of ${product.title}. My business name is ${formData.company}.`
+                        : `Hello Aravex Tech Studio, I have purchased a commercial license for ${product.title} for PKR 30,000 (Order ID: ${orderReceipt?.orderId || 'NEW'}, Trx ID: ${orderReceipt?.transactionId || 'N/A'}). My store name is ${formData.company}.`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"

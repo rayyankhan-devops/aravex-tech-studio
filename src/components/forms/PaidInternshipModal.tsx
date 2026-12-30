@@ -28,6 +28,7 @@ import {
 import { InternshipTrack } from '@/data/internships';
 import { PAYMENT_ACCOUNTS, PaymentAccount } from '@/lib/paymentConfig';
 import { WhatsAppIcon } from '@/components/common/SocialIcons';
+import { prepareReceipt, revealAlert } from '@/lib/receiptUpload';
 
 interface PaidInternshipModalProps {
   track: InternshipTrack | null;
@@ -56,6 +57,7 @@ export function PaidInternshipModal({ track, isOpen, onClose }: PaidInternshipMo
   const [screenshotFile, setScreenshotFile] = useState<File | null>(null);
   const [screenshotPreview, setScreenshotPreview] = useState<string | null>(null);
   const [screenshotBase64, setScreenshotBase64] = useState<string>('');
+  const [screenshotName, setScreenshotName] = useState('');
   const [transactionId, setTransactionId] = useState('');
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -98,27 +100,17 @@ export function PaidInternshipModal({ track, isOpen, onClose }: PaidInternshipMo
     setStep('payment');
   };
 
-  const processSelectedFile = (file: File) => {
+  const processSelectedFile = async (file: File) => {
     setErrorMsg(null);
-
-    if (file.size > 10 * 1024 * 1024) {
-      setErrorMsg('Receipt screenshot must be under 10MB.');
-      return;
+    try {
+      const receipt = await prepareReceipt(file);
+      setScreenshotFile(file);
+      setScreenshotName(receipt.name);
+      setScreenshotBase64(receipt.dataUrl);
+      setScreenshotPreview(file.type.startsWith('image/') ? receipt.dataUrl : null);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'We could not read that file. Please try another.');
     }
-
-    setScreenshotFile(file);
-
-    const reader = new FileReader();
-    reader.onload = () => {
-      const result = reader.result as string;
-      setScreenshotBase64(result);
-      if (file.type.startsWith('image/')) {
-        setScreenshotPreview(result);
-      } else {
-        setScreenshotPreview(null);
-      }
-    };
-    reader.readAsDataURL(file);
   };
 
   const handleFileDrop = (e: React.DragEvent) => {
@@ -155,7 +147,7 @@ export function PaidInternshipModal({ track, isOpen, onClose }: PaidInternshipMo
       const payload = {
         internshipType: 'Paid',
         monthlyFee: 'Rs. 5,000 / Month',
-        duration: '2 Months',
+        duration: '3 Months',
         trackId: track.id,
         trackTitle: track.title,
         category: track.category,
@@ -168,7 +160,7 @@ export function PaidInternshipModal({ track, isOpen, onClose }: PaidInternshipMo
         motivation: formData.motivation.trim(),
         transactionId: transactionId.trim(),
         screenshotBase64,
-        screenshotName: screenshotFile?.name || 'receipt.png',
+        screenshotName: screenshotName || 'receipt.png',
       };
 
       const res = await fetch('/api/internships', {
@@ -210,7 +202,7 @@ export function PaidInternshipModal({ track, isOpen, onClose }: PaidInternshipMo
         initial={{ opacity: 0, scale: 0.96, y: 12 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.96, y: 12 }}
-        className="relative w-full max-w-2xl bg-white dark:bg-charcoal-900 border border-gray-200 dark:border-graphite/50 rounded-3xl shadow-2xl overflow-hidden my-auto"
+        className="relative w-full max-w-2xl bg-white dark:bg-charcoal-900 border border-gray-200 dark:border-graphite/50 rounded-3xl shadow-2xl overflow-hidden my-auto [@media(min-height:640px)]:flex [@media(min-height:640px)]:flex-col [@media(min-height:640px)]:max-h-[calc(100dvh-1.5rem)]"
       >
         {/* Modal Header */}
         <div className="p-6 border-b border-gray-100 dark:border-graphite/40 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent relative">
@@ -280,9 +272,9 @@ export function PaidInternshipModal({ track, isOpen, onClose }: PaidInternshipMo
         </div>
 
         {/* Modal Body */}
-        <div className="p-6 max-h-[75vh] overflow-y-auto no-scrollbar">
+        <div className="p-6 max-h-[75vh] overflow-y-auto overscroll-contain [@media(min-height:640px)]:max-h-none [@media(min-height:640px)]:flex-1 [@media(min-height:640px)]:min-h-0 no-scrollbar">
           {errorMsg && (
-            <div className="mb-5 p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-400 text-xs sm:text-sm flex items-start gap-2.5">
+            <div ref={revealAlert} role="alert" className="mb-5 p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-400 text-xs sm:text-sm flex items-start gap-2.5">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{errorMsg}</span>
             </div>
@@ -566,7 +558,7 @@ export function PaidInternshipModal({ track, isOpen, onClose }: PaidInternshipMo
                       Click to choose receipt screenshot or drag &amp; drop
                     </p>
                     <p className="text-[11px] text-gray-500 dark:text-slate-400 mt-0.5">
-                      Supports JPG, PNG, WEBP, or PDF (up to 10MB)
+                      Supports JPG, PNG, WEBP, or PDF (PDF up to 3 MB)
                     </p>
                   </div>
                 ) : (
@@ -679,7 +671,7 @@ export function PaidInternshipModal({ track, isOpen, onClose }: PaidInternshipMo
               {/* Fast-Track WhatsApp Verification */}
               <div className="pt-2">
                 <a
-                  href={`https://wa.me/+923249906944?text=Hello%20Aravex%20Admissions%2C%20I%20have%20submitted%20my%20Paid%20Internship%20application%20for%20${encodeURIComponent(track.title)}.%20Ref%3A%20${applicationId}%2C%20Transaction%20ID%3A%20${transactionId}`}
+                  href={`https://wa.me/923249906944?text=Hello%20Aravex%20Admissions%2C%20I%20have%20submitted%20my%20Paid%20Internship%20application%20for%20${encodeURIComponent(track.title)}.%20Ref%3A%20${applicationId}%2C%20Transaction%20ID%3A%20${transactionId}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs sm:text-sm shadow-md transition-all hover:scale-[1.02]"

@@ -8,6 +8,7 @@ import { CustomCursor } from '@/components/common/CustomCursor';
 import { PageLoader } from '@/components/common/PageLoader';
 import { FloatingWhatsApp } from '@/components/common/FloatingWhatsApp';
 import { COMPANY_INFO } from '@/lib/brand';
+import { PRODUCTS_DATA } from '@/data/products';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -57,7 +58,7 @@ export const metadata: Metadata = {
     siteName: 'ARAVEX TECH STUDIO',
     images: [
       {
-        url: '/og-image.png',
+        url: '/og-share.png',
         width: 1200,
         height: 630,
         alt: 'ARAVEX TECH STUDIO',
@@ -71,7 +72,7 @@ export const metadata: Metadata = {
     title: 'ARAVEX TECH STUDIO — We Build What’s Next.',
     description:
       'Intelligent software, meaningful digital experiences, and reliable cloud infrastructure.',
-    images: ['/og-image.png'],
+    images: ['/og-share.png'],
   },
   robots: {
     index: true,
@@ -97,10 +98,8 @@ export default function RootLayout({
       {
         '@type': 'Organization',
         '@id': `${siteUrl}/#organization`,
-        name: 'Antigravity',
+        name: 'ARAVEX TECH STUDIO',
         alternateName: [
-          'ARAVEX TECH STUDIO',
-          'Antigravity Technologies',
           'Aravex Tech Studio',
           'Aravex',
         ],
@@ -109,9 +108,9 @@ export default function RootLayout({
           '@type': 'ImageObject',
           '@id': `${siteUrl}/#logo`,
           url: `${siteUrl}/assets/branding/ARAVEX_Full_Logo_Dark_Mode_Transparent.png`,
-          caption: 'Antigravity — Software & AI Engineering Studio',
+          caption: 'ARAVEX TECH STUDIO — Software & AI Engineering Studio',
         },
-        image: `${siteUrl}/og-image.png`,
+        image: `${siteUrl}/og-share.png`,
         description:
           'Premier software and AI engineering studio delivering production-grade offline-first Point of Sale systems, AI agents, cloud DevOps architectures, and perpetual commercial software licenses.',
         telephone: '+92-324-9906944',
@@ -137,8 +136,10 @@ export default function RootLayout({
           },
         ],
         sameAs: [
-          'https://linkedin.com/company/aravex-tech-studio',
-          'https://github.com/aravex-tech-studio',
+          COMPANY_INFO.socials.facebook,
+          COMPANY_INFO.socials.instagram,
+          COMPANY_INFO.socials.linkedin,
+          COMPANY_INFO.socials.github,
         ],
         knowsAbout: [
           'Point of Sale Software Engineering',
@@ -153,8 +154,8 @@ export default function RootLayout({
         '@type': 'WebSite',
         '@id': `${siteUrl}/#website`,
         url: siteUrl,
-        name: 'Antigravity',
-        alternateName: 'ARAVEX TECH STUDIO',
+        name: 'ARAVEX TECH STUDIO',
+        alternateName: 'Aravex Tech Studio',
         publisher: {
           '@id': `${siteUrl}/#organization`,
         },
@@ -166,23 +167,23 @@ export default function RootLayout({
         mainEntity: [
           {
             '@type': 'Question',
-            name: 'What software products are available from Antigravity / ARAVEX?',
+            name: 'What software products are available from ARAVEX TECH STUDIO?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Antigravity offers six ready-to-deploy enterprise software products: Aravex POS (Supermarket & Retail), Aravex Pharma (Pharmacy & Expiry Control), Aravex Dine (Restaurant & Kitchen Display POS), Aravex Invoicely (B2B Billing & Ledger), Aravex Flow (Warehouse & Inventory Management), and Aravex Clinic (Doctor OPD & Practice Management).',
+              text: `ARAVEX TECH STUDIO offers ${PRODUCTS_DATA.length} ready-to-deploy software products: ${PRODUCTS_DATA.map((p) => `${p.title} (${p.tagline.replace(/\.$/, '')})`).join('; ')}.`,
             },
           },
           {
             '@type': 'Question',
-            name: 'How much does an Antigravity commercial software license cost?',
+            name: 'How much does an ARAVEX TECH STUDIO commercial software license cost?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Every software product in the Antigravity catalog is sold for a flat, one-time price of PKR 30,000 ($105 USD). There are zero monthly subscription fees, zero recurring user charges, and zero per-terminal costs.',
+              text: 'Every software product in the ARAVEX TECH STUDIO catalog is sold for a flat, one-time price of PKR 30,000 ($105 USD). There are zero monthly subscription fees, zero recurring user charges, and zero per-terminal costs.',
             },
           },
           {
             '@type': 'Question',
-            name: 'What is included with an Antigravity software license purchase?',
+            name: 'What is included with an ARAVEX TECH STUDIO software license purchase?',
             acceptedAnswer: {
               '@type': 'Answer',
               text: 'Each license includes complete, uncompiled production source code, full database schema migrations, step-by-step local and cloud deployment guides, commercial white-label distribution rights, and 1 year of complimentary technical assistance and bug fix updates.',
@@ -190,10 +191,10 @@ export default function RootLayout({
           },
           {
             '@type': 'Question',
-            name: 'Does the Antigravity POS software work without internet connectivity?',
+            name: 'Does the ARAVEX TECH STUDIO POS software work without internet connectivity?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Yes. Antigravity POS systems operate on an offline-first architecture using local SQLite replicas and native ESC/POS thermal printing. Cashier checkout, barcode scanning, and receipt printing run with sub-millisecond local latency with 0s downtime during internet outages, synchronizing automatically when connectivity resumes.',
+              text: 'Yes. ARAVEX TECH STUDIO POS systems operate on an offline-first architecture using local SQLite replicas and native ESC/POS thermal printing. Cashier checkout, barcode scanning, and receipt printing run with sub-millisecond local latency with 0s downtime during internet outages, synchronizing automatically when connectivity resumes.',
             },
           },
         ],

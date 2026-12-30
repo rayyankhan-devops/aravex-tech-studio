@@ -149,7 +149,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
               </button>
 
               <a
-                href={`https://wa.me/+923249906944?text=${encodeURIComponent(
+                href={`https://wa.me/923249906944?text=${encodeURIComponent(
                   `Hello Aravex Tech Studio, I want to inquire about ${product.title}.`
                 )}`}
                 target="_blank"
@@ -174,18 +174,19 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
               <span className="text-emerald-400 text-[11px] font-bold">24-Hour Remote Installation SLA</span>
             </div>
 
-            <div className="relative h-64 sm:h-96 md:h-[420px] lg:h-[460px]">
+            <div className="relative aspect-video">
               <Image
                 src={imageSrc}
-                alt={product.title}
+                alt={product.imageAlt || product.title}
                 fill
+                sizes="(min-width: 1280px) 1216px, 100vw"
                 priority
                 className="object-cover object-center"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
 
               <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-white">
-                <span className="px-3 py-1.5 rounded-lg bg-black/70 backdrop-blur-md border border-white/15">
+                <span className="hidden sm:inline-block px-3 py-1.5 rounded-lg bg-black/70 backdrop-blur-md border border-white/15">
                   {product.platform} &bull; {product.specs.offlineSupport ? 'Offline Ready' : 'Cloud Sync'}
                 </span>
                 <span className="px-3 py-1.5 rounded-lg bg-emerald-500 font-bold text-white shadow-md">

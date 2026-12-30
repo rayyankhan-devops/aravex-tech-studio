@@ -5,50 +5,41 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Code2,
-  Cpu,
   Layers,
   GraduationCap,
-  Users,
-  CheckCircle2,
   ArrowUpRight,
-  Sparkles,
   Briefcase,
   Terminal,
   ShieldCheck,
-  Clock,
-  Compass,
   Award,
   BookOpen,
   Users2,
-  FileCheck,
-  CreditCard,
+  X,
+  CheckCircle2,
 } from 'lucide-react';
-import { SectionHeading } from '@/components/common/SectionHeading';
-import { Card } from '@/components/common/Card';
-import { INTERNSHIP_TRACKS, InternshipTrack, InternshipType, PAID_INTERNSHIP_SPECS, UNPAID_INTERNSHIP_SPECS } from '@/data/internships';
+import { INTERNSHIP_TRACKS, InternshipTrack, InternshipType } from '@/data/internships';
 import { InternshipCard } from '@/components/internships/InternshipCard';
 import { PaidInternshipModal } from '@/components/forms/PaidInternshipModal';
 import { UnpaidInternshipModal } from '@/components/forms/UnpaidInternshipModal';
-import { BRAND_ASSETS, COMPANY_INFO } from '@/lib/brand';
+import { COMPANY_INFO } from '@/lib/brand';
 import { WhatsAppIcon } from '@/components/common/SocialIcons';
 
-type CategoryFilter = 'All' | 'Engineering' | 'Design & Creative' | 'Growth & Marketing' | 'Strategy & Operations';
+type CategoryFilter = 'All' | 'Tech' | 'Design' | 'Marketing' | 'Ops';
 
 export default function InternshipsPage() {
   const [activeType, setActiveType] = useState<InternshipType>('paid');
   const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>('All');
-  
-  // Separate modal states for Paid and Unpaid
+
   const [paidModalTrack, setPaidModalTrack] = useState<InternshipTrack | null>(null);
   const [unpaidModalTrack, setUnpaidModalTrack] = useState<InternshipTrack | null>(null);
+  const [detailsTrack, setDetailsTrack] = useState<InternshipTrack | null>(null);
 
   const categories: CategoryFilter[] = [
     'All',
-    'Engineering',
-    'Design & Creative',
-    'Growth & Marketing',
-    'Strategy & Operations',
+    'Tech',
+    'Design',
+    'Marketing',
+    'Ops',
   ];
 
   const filteredTracks =
@@ -64,271 +55,164 @@ export default function InternshipsPage() {
     }
   };
 
+  const pathwayHighlights =
+    activeType === 'paid'
+      ? [
+          { icon: GraduationCap, color: 'text-emerald-500', title: 'Real Projects', desc: 'Build production apps with guidance' },
+          { icon: BookOpen, color: 'text-blue-500', title: 'Full Courses', desc: 'Access all Aravex training tracks' },
+          { icon: Users2, color: 'text-purple-500', title: '1-on-1 Mentorship', desc: 'Weekly code reviews & feedback' },
+          { icon: Award, color: 'text-amber-500', title: 'Verified Certificate', desc: 'Official 3-month credential' },
+        ]
+      : [
+          { icon: Terminal, color: 'text-emerald-500', title: 'Live Codebases', desc: 'Ship PRs on active studio repos' },
+          { icon: Layers, color: 'text-blue-500', title: 'Git & CI/CD', desc: 'Real team branching & reviews' },
+          { icon: Award, color: 'text-amber-500', title: 'Founder Referral', desc: 'Recommendation for top interns' },
+          { icon: ShieldCheck, color: 'text-purple-500', title: '100% Free', desc: 'Merit-based portfolio admission' },
+        ];
+
   return (
     <main className="min-h-screen bg-[#F7F7F5] dark:bg-charcoal-950 text-charcoal-900 dark:text-warmWhite transition-colors duration-300">
-      {/* Hero Section */}
-      <section className="relative pt-16 sm:pt-20 pb-8 sm:pb-10 border-b border-gray-200 dark:border-graphite/40 bg-white dark:bg-charcoal-900/60 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 mb-6 sm:mb-8">
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-sans text-xs font-bold uppercase tracking-wider mb-3 sm:mb-4">
+      {/* Unified Clean Hero with Single Attractive Image */}
+      <section className="pt-16 sm:pt-20 pb-8 sm:pb-12 border-b border-gray-200 dark:border-graphite/40 bg-white dark:bg-charcoal-900/60">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* Left: Concise Heading & Key Stats */}
+            <div className="lg:col-span-6 flex flex-col gap-4">
+              <div className="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-sans text-xs font-bold uppercase tracking-wider">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span>ARAVEX TALENT ACCELERATOR • COHORT 2026 OPEN</span>
+                <span>COHORT 2026 OPEN</span>
               </div>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-gray-950 dark:text-white tracking-tight leading-[1.05]">
-                Forge Real Engineering &amp; Creative Muscle.
+
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-gray-950 dark:text-white tracking-tight leading-[1.08]">
+                Hands-On Tech{' '}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-teal-500 to-emerald-400 dark:from-emerald-400 dark:via-teal-300 dark:to-cyan-400">
+                  Internships.
+                </span>
               </h1>
-              <p className="text-sm sm:text-base md:text-lg text-gray-700 dark:text-slate-300 font-normal leading-relaxed mt-3">
-                Structured hands-on tracks for developers and designers. Choose between our fast-track <strong>Paid Internship</strong> with 1-on-1 mentorship and certification, or our competitive <strong>Unpaid Merit Track</strong>.
+
+              <p className="text-sm sm:text-base text-gray-600 dark:text-slate-300 leading-relaxed max-w-xl">
+                Choose our mentored <strong>Paid Track</strong> or free <strong>Merit Track</strong>—100% remote, 3 months.
               </p>
+
+              <div className="flex flex-wrap items-center gap-4 pt-3 border-t border-gray-200/80 dark:border-graphite/40 text-xs sm:text-sm font-semibold text-gray-700 dark:text-slate-200">
+                <span><strong className="text-emerald-600 dark:text-emerald-400">13</strong> Tracks</span>
+                <span className="text-gray-300 dark:text-graphite">&bull;</span>
+                <span><strong className="text-gray-950 dark:text-white">3 Months</strong> Duration</span>
+                <span className="text-gray-300 dark:text-graphite">&bull;</span>
+                <span><strong className="text-gray-950 dark:text-white">100%</strong> Remote</span>
+              </div>
             </div>
 
-            {/* Quick Stats Pill */}
-            <div className="flex flex-wrap lg:flex-col gap-3 p-4 sm:p-5 rounded-2xl bg-gray-50 dark:bg-charcoal-950 border border-gray-200 dark:border-graphite/50 text-xs font-sans">
-              <div>
-                <span className="text-gray-400 dark:text-slate-muted block text-[10px] uppercase">Active Tracks</span>
-                <span className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white">13 Disciplines</span>
+            {/* Right: Single Attractive Colorful Image */}
+            <div className="lg:col-span-6 relative h-60 sm:h-72 lg:h-80 rounded-3xl overflow-hidden border border-gray-200 dark:border-graphite/60 shadow-xl bg-charcoal-900">
+              <Image
+                src="/images/internships/internship-hero.jpg"
+                alt="Developers and designers collaborating during an internship sprint"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover object-center"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
+              <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 text-xs font-sans">
+                <span className="px-3 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-white/20 text-white font-semibold">
+                  ARAVEX Talent Accelerator
+                </span>
+                <span className="px-3 py-1.5 rounded-full bg-emerald-600/90 backdrop-blur-md text-white font-bold">
+                  Paid &amp; Merit Tracks
+                </span>
               </div>
-              <div>
-                <span className="text-gray-400 dark:text-slate-muted block text-[10px] uppercase">Format</span>
-                <span className="text-sm sm:text-base font-bold text-emerald-600 dark:text-emerald-400">100% Remote Global</span>
-              </div>
-              <div>
-                <span className="text-gray-400 dark:text-slate-muted block text-[10px] uppercase">Dual Pathways</span>
-                <span className="text-sm sm:text-base font-bold text-gray-900 dark:text-white">Paid &amp; Unpaid Tracks</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Bespoke 3D Studio Visual Banner */}
-          <div className="relative h-56 sm:h-80 md:h-[380px] rounded-3xl overflow-hidden border border-gray-200 dark:border-graphite/60 shadow-2xl bg-charcoal-900">
-            <Image
-              src="/assets/generated/internship-studio.png"
-              alt="Aravex Talent Accelerator High-Tech Internship Lab"
-              fill
-              priority
-              className="object-cover object-center"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-            <div className="absolute top-4 left-4 sm:top-6 sm:left-6 flex items-center gap-2">
-              <span className="px-3 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-white/20 text-xs font-sans font-bold uppercase tracking-wider text-emerald-400 shadow-md">
-                ARAVEX LAB • 100% REMOTE
-              </span>
-            </div>
-            <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 text-white text-xs font-sans">
-              <span className="px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 font-semibold text-emerald-300">
-                Production-Grade Engineering &amp; Creative Workstations
-              </span>
-              <span className="px-3 py-1.5 rounded-full bg-emerald-600/90 backdrop-blur-md border border-emerald-400 text-white font-bold">
-                Paid: Rs. 5,000/mo (3 Months) • Unpaid: Merit-Based
-              </span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* DUAL PATHWAY SELECTOR & PROGRAM DIRECTORY */}
-      <section className="py-8 sm:py-12 border-b border-gray-200 dark:border-graphite/40">
+      {/* Pathway Selector & Track Directory */}
+      <section className="py-8 sm:py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          {/* Main 2 Categories Segmented Control */}
-          <div className="mb-6 sm:mb-8 text-center">
-            <span className="text-xs font-sans uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-bold block mb-2">
-              SELECT INTERNSHIP PATHWAY
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-gray-950 dark:text-white mb-4">
-              Choose Your Internship Model
+          {/* Segmented Pathway Toggle */}
+          <div className="mb-6 text-center">
+            <h2 className="text-2xl sm:text-3xl font-black text-gray-950 dark:text-white mb-4">
+              Select Your Pathway
             </h2>
 
-            {/* Big Segmented Toggle — Strictly Single Line */}
-            <div className="inline-flex flex-row flex-nowrap items-center p-1 sm:p-1.5 rounded-2xl bg-gray-200/80 dark:bg-charcoal-900 border border-gray-300/80 dark:border-graphite/50 max-w-2xl w-full shadow-inner">
+            <div className="inline-flex flex-row flex-nowrap items-center p-1 sm:p-1.5 rounded-2xl bg-gray-200/80 dark:bg-charcoal-900 border border-gray-300/80 dark:border-graphite/50 max-w-xl w-full shadow-inner">
               <button
                 type="button"
                 onClick={() => setActiveType('paid')}
-                className={`flex-1 py-2.5 sm:py-3 px-2 sm:px-5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-300 flex flex-row flex-nowrap items-center justify-center gap-1.5 sm:gap-2 cursor-pointer whitespace-nowrap ${
+                className={`flex-1 py-2.5 sm:py-3 px-2 sm:px-5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-300 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 cursor-pointer whitespace-nowrap ${
                   activeType === 'paid'
-                    ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-600/25 ring-2 ring-emerald-500/30'
+                    ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-600/25'
                     : 'text-gray-700 dark:text-slate-300 hover:text-black dark:hover:text-white'
                 }`}
               >
-                <GraduationCap className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-                <span className="whitespace-nowrap">Paid Internship</span>
-                <span className={`text-[10px] sm:text-[11px] font-sans px-2 sm:px-2.5 py-0.5 rounded-full font-bold whitespace-nowrap shrink-0 ${
-                  activeType === 'paid' ? 'bg-black/30 text-white' : 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
-                }`}>
-                  Rs. 5,000 / mo
+                <GraduationCap className="w-4 h-4 shrink-0" />
+                <span>Paid Internship</span>
+                <span
+                  className={`text-[10px] sm:text-[11px] font-sans px-2 py-0.5 rounded-full font-bold whitespace-nowrap ${
+                    activeType === 'paid'
+                      ? 'bg-black/25 text-white'
+                      : 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
+                  }`}
+                >
+                  Rs. 5,000/mo
                 </span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setActiveType('unpaid')}
-                className={`flex-1 py-2.5 sm:py-3 px-2 sm:px-5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-300 flex flex-row flex-nowrap items-center justify-center gap-1.5 sm:gap-2 cursor-pointer whitespace-nowrap ${
+                className={`flex-1 py-2.5 sm:py-3 px-2 sm:px-5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-300 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 cursor-pointer whitespace-nowrap ${
                   activeType === 'unpaid'
-                    ? 'bg-charcoal-950 text-white dark:bg-white dark:text-charcoal-950 shadow-lg shadow-black/20 ring-2 ring-gray-400/30'
+                    ? 'bg-charcoal-950 text-white dark:bg-white dark:text-charcoal-950 shadow-lg'
                     : 'text-gray-700 dark:text-slate-300 hover:text-black dark:hover:text-white'
                 }`}
               >
-                <Briefcase className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-                <span className="whitespace-nowrap">Unpaid Internship</span>
-                <span className="text-[10px] sm:text-[11px] font-sans px-2 sm:px-2.5 py-0.5 rounded-full font-bold bg-gray-200 dark:bg-charcoal-800 text-gray-900 dark:text-white whitespace-nowrap shrink-0">
-                  100% Free
+                <Briefcase className="w-4 h-4 shrink-0" />
+                <span>Unpaid Internship</span>
+                <span className="text-[10px] sm:text-[11px] font-sans px-2 py-0.5 rounded-full font-bold bg-gray-200 dark:bg-charcoal-800 text-gray-900 dark:text-white whitespace-nowrap">
+                  Free
                 </span>
               </button>
             </div>
           </div>
 
-          {/* Dynamic Overview Banner based on Active Category */}
+          {/* Clean 4-Card Pathway Highlights */}
           <AnimatePresence mode="wait">
-            {activeType === 'paid' ? (
-              <motion.div
-                key="paid-banner"
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.3 }}
-                className="relative rounded-3xl bg-gradient-to-br from-emerald-950 via-charcoal-900 to-charcoal-950 border border-emerald-500/30 p-8 sm:p-10 mb-12 shadow-2xl text-white overflow-hidden"
-              >
-                <div className="absolute top-0 right-0 -mr-16 -mt-16 w-72 h-72 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" />
-                <div className="relative z-10">
-                  <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
-                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-sans font-bold uppercase tracking-wider">
-                      <GraduationCap className="w-4 h-4 text-emerald-400" />
-                      <span>PAID ACCELERATED LEARNING &amp; MENTORSHIP PROGRAM</span>
+            <motion.div
+              key={activeType}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.25 }}
+              className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-10"
+            >
+              {pathwayHighlights.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.title}
+                    className="p-4 rounded-2xl bg-white dark:bg-charcoal-900 border border-gray-200 dark:border-graphite/50 shadow-xs flex items-start gap-3"
+                  >
+                    <div className="p-2 rounded-xl bg-gray-50 dark:bg-charcoal-850 border border-gray-200/80 dark:border-graphite/40 shrink-0">
+                      <Icon className={`w-4 h-4 ${item.color}`} />
                     </div>
-                    <div className="flex items-center gap-2">
-                      <span className="font-sans text-xs px-3 py-1.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold">
-                        Duration: 3 Months
-                      </span>
-                      <span className="font-sans text-xs px-3.5 py-1.5 rounded-full bg-emerald-500 text-charcoal-950 font-bold shadow-md">
-                        Tuition: Rs. 5,000 / Month
-                      </span>
-                    </div>
-                  </div>
-
-                  <h3 className="text-2xl sm:text-3xl font-black tracking-tight mb-3">
-                    Fast-Track Your Tech Career with Intensive Guidance.
-                  </h3>
-                  <p className="text-sm sm:text-base text-slate-200 leading-relaxed font-normal max-w-4xl mb-8">
-                    In this 3-month structured program, candidates are given the opportunity to learn on real production architectures, receive full access to our premium engineering courses, weekly 1-on-1 senior mentorship, and guaranteed verified certification upon completion.
-                  </p>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">
-                      <GraduationCap className="w-6 h-6 text-emerald-400 mb-2" />
-                      <h4 className="font-bold text-sm text-white mb-1">Opportunity to Learn</h4>
-                      <p className="text-xs text-slate-300 leading-relaxed">
-                        Learn directly by building real-world enterprise applications under senior supervision.
-                      </p>
-                    </div>
-
-                    <div className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">
-                      <BookOpen className="w-6 h-6 text-blue-400 mb-2" />
-                      <h4 className="font-bold text-sm text-white mb-1">Premium Courses</h4>
-                      <p className="text-xs text-slate-300 leading-relaxed">
-                        Unrestricted access to ARAVEX masterclasses, full-stack blueprints, and project code.
-                      </p>
-                    </div>
-
-                    <div className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">
-                      <Users2 className="w-6 h-6 text-purple-400 mb-2" />
-                      <h4 className="font-bold text-sm text-white mb-1">1-on-1 Mentorship</h4>
-                      <p className="text-xs text-slate-300 leading-relaxed">
-                        Direct code reviews, debugging sessions, and weekly career consultation calls.
-                      </p>
-                    </div>
-
-                    <div className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">
-                      <Award className="w-6 h-6 text-amber-400 mb-2" />
-                      <h4 className="font-bold text-sm text-white mb-1">Verified Certification</h4>
-                      <p className="text-xs text-slate-300 leading-relaxed">
-                        Official, tamper-proof completion credentials endorsed by ARAVEX Studio leadership.
+                    <div className="min-w-0">
+                      <h3 className="text-xs sm:text-sm font-bold text-gray-950 dark:text-white leading-tight">
+                        {item.title}
+                      </h3>
+                      <p className="text-[11px] sm:text-xs text-gray-600 dark:text-slate-300 mt-0.5 leading-snug">
+                        {item.desc}
                       </p>
                     </div>
                   </div>
-                </div>
-              </motion.div>
-            ) : (
-              <motion.div
-                key="unpaid-banner"
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.3 }}
-                className="relative rounded-3xl bg-gradient-to-br from-charcoal-900 via-charcoal-950 to-charcoal-950 border border-graphite/60 p-8 sm:p-10 mb-12 shadow-2xl text-white overflow-hidden"
-              >
-                <div className="absolute top-0 right-0 -mr-16 -mt-16 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
-                <div className="relative z-10">
-                  <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
-                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-white border border-white/20 text-xs font-sans font-bold uppercase tracking-wider">
-                      <Briefcase className="w-4 h-4 text-emerald-400" />
-                      <span>MERIT-BASED PRODUCTION PRACTICE TRACK</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="font-sans text-xs px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold">
-                        Duration: 3 Months
-                      </span>
-                      <span className="font-sans text-xs px-3 py-1 rounded-full bg-white/15 text-white border border-white/25 font-bold">
-                        Admission: 100% Free
-                      </span>
-                    </div>
-                  </div>
-
-                  <h3 className="text-2xl sm:text-3xl font-black tracking-tight mb-3">
-                    Ship Live Code on High-Throughput Production Systems.
-                  </h3>
-                  <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal max-w-4xl mb-8">
-                    Geared toward candidates with prior programming foundation who wish to contribute directly to live client systems, Git workflows, and open-source studio software. Top performers receive signed founder recommendation letters.
-                  </p>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">
-                      <Terminal className="w-6 h-6 text-emerald-400 mb-2" />
-                      <h4 className="font-bold text-sm text-white mb-1">Production Code</h4>
-                      <p className="text-xs text-slate-300 leading-relaxed">
-                        Submit real pull requests to active repositories powering POS and cloud services.
-                      </p>
-                    </div>
-
-                    <div className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">
-                      <Layers className="w-6 h-6 text-blue-400 mb-2" />
-                      <h4 className="font-bold text-sm text-white mb-1">Real Git Workflows</h4>
-                      <p className="text-xs text-slate-300 leading-relaxed">
-                        Experience industrial CI/CD, branch policies, and automated vulnerability scanning.
-                      </p>
-                    </div>
-
-                    <div className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">
-                      <Award className="w-6 h-6 text-amber-400 mb-2" />
-                      <h4 className="font-bold text-sm text-white mb-1">Founder Recommendation</h4>
-                      <p className="text-xs text-slate-300 leading-relaxed">
-                        Letter of recommendation and direct client referral for exceptional contributors.
-                      </p>
-                    </div>
-
-                    <div className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">
-                      <ShieldCheck className="w-6 h-6 text-purple-400 mb-2" />
-                      <h4 className="font-bold text-sm text-white mb-1">Merit Admission</h4>
-                      <p className="text-xs text-slate-300 leading-relaxed">
-                        Completely free of charge, evaluated strictly on portfolio and code quality.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            )}
+                );
+              })}
+            </motion.div>
           </AnimatePresence>
 
-          {/* Discipline Category Filter Pills */}
-          <div className="mb-10">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
-              <div>
-                <span className="text-xs font-sans uppercase tracking-wider text-gray-500 dark:text-slate-400 font-bold">
-                  Browse by Specialization ({filteredTracks.length} Available in {activeType === 'paid' ? 'Paid' : 'Unpaid'} Mode)
-                </span>
-              </div>
-            </div>
-
+          {/* Category Filter Pills */}
+          <div className="mb-8">
             <div className="flex items-center gap-2.5 overflow-x-auto no-scrollbar py-1 scroll-smooth">
               {categories.map((cat) => {
                 const count =
@@ -340,15 +224,15 @@ export default function InternshipsPage() {
                   <button
                     key={cat}
                     onClick={() => setSelectedCategory(cat)}
-                    className={`inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer whitespace-nowrap shadow-sm hover:scale-[1.02] active:scale-[0.98] ${
+                    className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer whitespace-nowrap shadow-xs ${
                       isActive
-                        ? 'bg-charcoal-950 text-white dark:bg-white dark:text-charcoal-950 font-bold shadow-md ring-2 ring-charcoal-950/20 dark:ring-white/30'
-                        : 'bg-white dark:bg-charcoal-900 text-gray-700 dark:text-slate-300 border border-gray-200 dark:border-graphite/60 hover:border-gray-400 dark:hover:border-slate-400 hover:text-black dark:hover:text-white'
+                        ? 'bg-charcoal-950 text-white dark:bg-white dark:text-charcoal-950 font-bold shadow-md'
+                        : 'bg-white dark:bg-charcoal-900 text-gray-700 dark:text-slate-300 border border-gray-200 dark:border-graphite/60 hover:border-gray-400 dark:hover:border-slate-400'
                     }`}
                   >
                     <span>{cat}</span>
                     <span
-                      className={`inline-flex items-center justify-center px-2 py-0.5 rounded-full text-[11px] font-sans font-bold ${
+                      className={`px-2 py-0.5 rounded-full text-[11px] font-sans font-bold ${
                         isActive
                           ? 'bg-white/20 text-white dark:bg-black/15 dark:text-black'
                           : 'bg-gray-100 dark:bg-charcoal-800 text-gray-600 dark:text-slate-400'
@@ -362,21 +246,22 @@ export default function InternshipsPage() {
             </div>
           </div>
 
-          {/* Tracks Grid (No Lead, No Tech Stack Boxes) */}
+          {/* Tracks Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
             {filteredTracks.map((track, idx) => (
               <motion.div
                 key={track.id}
-                initial={{ opacity: 0, y: 15 }}
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: (idx % 3) * 0.05, duration: 0.3 }}
+                transition={{ delay: (idx % 3) * 0.04, duration: 0.25 }}
                 className="h-full flex flex-col"
               >
                 <InternshipCard
                   track={track}
                   internshipType={activeType}
                   onApply={handleApply}
+                  onViewDetails={setDetailsTrack}
                 />
               </motion.div>
             ))}
@@ -384,102 +269,38 @@ export default function InternshipsPage() {
         </div>
       </section>
 
-      {/* Why Intern at Aravex Section */}
-      <section className="py-8 sm:py-12 border-b border-gray-200 dark:border-graphite/40 bg-white dark:bg-charcoal-900/40">
+      {/* Admissions Desk CTA */}
+      <section className="py-8 sm:py-12 border-t border-gray-200 dark:border-graphite/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="THE ARAVEX DIFFERENCE"
-            title="Engineered for Real Career Outcomes."
-            description="Whether enrolled in our fast-track Paid Mentorship or our Unpaid Merit Track, our focus is making you truly production-ready."
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-8 rounded-3xl bg-[#F7F7F5] dark:bg-charcoal-950 border border-gray-200 dark:border-graphite/40 flex flex-col justify-between shadow-sm">
-              <div>
-                <div className="w-12 h-12 rounded-2xl bg-white dark:bg-charcoal-850 border border-gray-200 dark:border-graphite/40 flex items-center justify-center text-emerald-500 mb-6 shadow-sm">
-                  <Terminal className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-950 dark:text-white mb-2">
-                  Production Codebases
-                </h3>
-                <p className="text-sm text-gray-600 dark:text-slate-300 leading-relaxed font-normal">
-                  Commit code to real repositories powering live POS registers, autonomous AI graphs, and client cloud systems.
-                </p>
-              </div>
-              <div className="pt-6 mt-6 border-t border-gray-200 dark:border-graphite/30 text-xs font-sans text-emerald-600 dark:text-emerald-400 font-bold">
-                100% Verifiable GitHub Contributions
-              </div>
-            </div>
-
-            <div className="p-8 rounded-3xl bg-[#F7F7F5] dark:bg-charcoal-950 border border-gray-200 dark:border-graphite/40 flex flex-col justify-between shadow-sm">
-              <div>
-                <div className="w-12 h-12 rounded-2xl bg-white dark:bg-charcoal-850 border border-gray-200 dark:border-graphite/40 flex items-center justify-center text-emerald-500 mb-6 shadow-sm">
-                  <GraduationCap className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-950 dark:text-white mb-2">
-                  Dedicated Mentorship &amp; Courses
-                </h3>
-                <p className="text-sm text-gray-600 dark:text-slate-300 leading-relaxed font-normal">
-                  Direct line-by-line PR reviews, architecture sessions, and unrestricted access to premium masterclass video libraries.
-                </p>
-              </div>
-              <div className="pt-6 mt-6 border-t border-gray-200 dark:border-graphite/30 text-xs font-sans text-emerald-600 dark:text-emerald-400 font-bold">
-                Weekly 1-on-1 Feedback &amp; Code Reviews
-              </div>
-            </div>
-
-            <div className="p-8 rounded-3xl bg-[#F7F7F5] dark:bg-charcoal-950 border border-gray-200 dark:border-graphite/40 flex flex-col justify-between shadow-sm">
-              <div>
-                <div className="w-12 h-12 rounded-2xl bg-white dark:bg-charcoal-850 border border-gray-200 dark:border-graphite/40 flex items-center justify-center text-emerald-500 mb-6 shadow-sm">
-                  <Award className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-950 dark:text-white mb-2">
-                  Official Verification &amp; Referral
-                </h3>
-                <p className="text-sm text-gray-700 dark:text-slate-200 leading-relaxed font-normal">
-                  Verified certification on completion, signed letters of recommendation, and priority introductions to global tech employers.
-                </p>
-              </div>
-              <div className="pt-6 mt-6 border-t border-gray-200 dark:border-graphite/30 text-xs font-sans text-emerald-600 dark:text-emerald-400 font-bold">
-                Lifetime Alumni Support + Founder Endorsement
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* WhatsApp Talent Desk CTA */}
-      <section className="py-8 sm:py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="p-6 sm:p-10 rounded-3xl bg-charcoal-900 text-white border border-graphite/50 flex flex-col lg:flex-row items-center justify-between gap-6 sm:gap-8 shadow-2xl">
-            <div className="max-w-2xl">
-              <span className="font-sans text-xs uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 font-bold border border-emerald-500/20 mb-4 inline-block">
-                HAVE QUESTIONS ABOUT PAID OR UNPAID TRACKS?
+          <div className="p-6 sm:p-10 rounded-3xl bg-charcoal-900 text-white border border-graphite/50 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl">
+            <div className="max-w-xl">
+              <span className="font-sans text-xs uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 font-bold border border-emerald-500/20 mb-3 inline-block">
+                NEED GUIDANCE?
               </span>
-              <h2 className="text-3xl sm:text-4xl font-black text-white leading-tight">
-                Connect Directly with our Admissions Desk.
+              <h2 className="text-2xl sm:text-3xl font-black text-white leading-tight">
+                Questions about Paid or Merit tracks?
               </h2>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed mt-3">
-                Unsure whether the 3-Month Paid Mentorship or Unpaid Merit Track fits your schedule? Reach out directly via WhatsApp for quick counseling.
+              <p className="text-slate-300 text-sm mt-2">
+                Message our admissions team directly on WhatsApp for quick help.
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center gap-3.5 w-full lg:w-auto shrink-0">
+            <div className="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto shrink-0">
               <a
                 href={COMPANY_INFO.socials.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-[#25D366] hover:bg-[#20ba59] text-white font-semibold text-sm shadow-xl transition-all whitespace-nowrap shrink-0 hover:scale-[1.02] active:scale-[0.98]"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#25D366] hover:bg-[#20ba59] text-white font-semibold text-sm shadow-lg transition-all whitespace-nowrap"
               >
                 <WhatsAppIcon className="w-5 h-5 shrink-0" />
-                <span className="whitespace-nowrap">WhatsApp Talent Desk</span>
+                <span>WhatsApp Desk</span>
               </a>
 
               <Link
                 href="/training"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-white text-charcoal-950 hover:bg-warmWhite font-semibold text-sm shadow-xl transition-all whitespace-nowrap shrink-0 hover:scale-[1.02] active:scale-[0.98]"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white text-charcoal-950 hover:bg-warmWhite font-semibold text-sm shadow-lg transition-all whitespace-nowrap"
               >
-                <span className="whitespace-nowrap">View Tech Training</span>
+                <span>View Courses</span>
                 <ArrowUpRight className="w-4 h-4 shrink-0" />
               </Link>
             </div>
@@ -487,19 +308,105 @@ export default function InternshipsPage() {
         </div>
       </section>
 
-      {/* Paid Internship Application Modal (with payment proof upload) */}
       <PaidInternshipModal
         isOpen={Boolean(paidModalTrack)}
         onClose={() => setPaidModalTrack(null)}
         track={paidModalTrack}
       />
 
-      {/* Unpaid Internship Application Modal (merit-based, no payment) */}
       <UnpaidInternshipModal
         isOpen={Boolean(unpaidModalTrack)}
         onClose={() => setUnpaidModalTrack(null)}
         track={unpaidModalTrack}
       />
+
+      {/* Non-Disruptive Track Details Modal */}
+      <AnimatePresence>
+        {detailsTrack && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              transition={{ duration: 0.2 }}
+              className="relative w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-3xl bg-white dark:bg-charcoal-900 border border-gray-200 dark:border-graphite/60 p-6 sm:p-7 shadow-2xl"
+            >
+              <div className="flex items-start justify-between gap-4 pb-4 border-b border-gray-100 dark:border-graphite/40">
+                <div>
+                  <span className="text-[11px] font-sans uppercase tracking-wider font-bold text-emerald-600 dark:text-emerald-400">
+                    {detailsTrack.category} &bull; 3 Months &bull; Remote
+                  </span>
+                  <h3 className="text-xl font-black text-gray-950 dark:text-white mt-1">
+                    {detailsTrack.title}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setDetailsTrack(null)}
+                  aria-label="Close track details"
+                  className="p-2 rounded-full bg-gray-100 dark:bg-charcoal-800 text-gray-600 dark:text-slate-300 hover:text-black dark:hover:text-white transition-colors cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="py-5 space-y-4">
+                <p className="text-sm text-gray-600 dark:text-slate-300 leading-relaxed">
+                  {detailsTrack.tagline}
+                </p>
+
+                <div>
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-gray-900 dark:text-white block mb-2">
+                    Key Responsibilities
+                  </span>
+                  <ul className="space-y-2">
+                    {detailsTrack.responsibilities.slice(0, 3).map((resp, i) => (
+                      <li key={i} className="text-xs sm:text-sm text-gray-700 dark:text-slate-300 flex items-start gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                        <span>{resp}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <span className="text-xs font-sans font-bold uppercase tracking-wider text-gray-900 dark:text-white block mb-2">
+                    Tools &amp; Stack
+                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {detailsTrack.toolsAndStack.slice(0, 5).map((tool) => (
+                      <span
+                        key={tool}
+                        className="px-2.5 py-1 rounded-md text-xs font-mono bg-gray-100 dark:bg-charcoal-800 text-gray-700 dark:text-slate-300 border border-gray-200 dark:border-graphite/40"
+                      >
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-gray-100 dark:border-graphite/40 flex items-center justify-between gap-3">
+                <span className="text-xs font-semibold text-gray-500 dark:text-slate-400">
+                  {activeType === 'paid' ? 'Rs. 5,000 / mo (Paid Track)' : 'Free (Merit Track)'}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const selected = detailsTrack;
+                    setDetailsTrack(null);
+                    handleApply(selected, activeType);
+                  }}
+                  className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white inline-flex items-center gap-1.5 shadow-md cursor-pointer"
+                >
+                  <span>Apply Now</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </main>
   );
 }

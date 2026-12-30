@@ -17,7 +17,7 @@ export function AboutSection() {
           <div className="lg:col-span-5 relative h-96 sm:h-[480px] rounded-3xl overflow-hidden border border-gray-200 dark:border-graphite/50 shadow-xl group">
             <Image
               src={BRAND_ASSETS.generated.aboutStudio}
-              alt="ARAVEX Technology Studio Atmosphere"
+              alt="An ARAVEX TECH STUDIO desk: a sales dashboard, website code on a laptop, a WhatsApp assistant on a phone, and a point-of-sale terminal with a receipt printer"
               fill
               className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
             />
@@ -76,22 +76,18 @@ export function AboutSection() {
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {COMPANY_INFO.founders.map((founder) => {
                   const initials =
-                    founder.name === 'Muhammad Rayyan' ? 'MR' : founder.name === 'Muhammad Uzair' ? 'MU' : 'AW';
+                    founder.name === 'Muhammad Rayyan' ? 'MR' : 'MU';
                   const gradient =
                     founder.name === 'Muhammad Rayyan'
                       ? 'from-emerald-500 to-teal-700'
-                      : founder.name === 'Muhammad Uzair'
-                      ? 'from-amber-500 to-orange-600'
-                      : 'from-violet-500 to-indigo-700';
+                      : 'from-amber-500 to-orange-600';
                   const topBorder =
                     founder.name === 'Muhammad Rayyan'
                       ? 'border-t-emerald-500'
-                      : founder.name === 'Muhammad Uzair'
-                      ? 'border-t-amber-500'
-                      : 'border-t-violet-500';
+                      : 'border-t-amber-500';
                   const hasFormer = 'formerCompany' in founder && founder.formerCompany;
 
                   return (
@@ -107,7 +103,7 @@ export function AboutSection() {
                         </div>
                         {hasFormer ? (
                           <span className="font-sans text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 font-bold border border-amber-500/30 whitespace-nowrap">
-                            Amazon Technical Head
+                            Ex-Amazon Technical Head
                           </span>
                         ) : (
                           <span className="font-sans text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-gray-200/80 dark:bg-charcoal-800 text-gray-700 dark:text-slate-300 font-bold whitespace-nowrap">

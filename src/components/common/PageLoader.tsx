@@ -3,32 +3,39 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
+const INTRO_MS = 1900;
+
 export function PageLoader() {
   const [loading, setLoading] = useState(true);
   const [progress, setProgress] = useState(0);
   const [statusText, setStatusText] = useState('INITIALIZING ARCHITECTURE');
 
+  const [skipAnimation, setSkipAnimation] = useState(false);
+
   useEffect(() => {
+    // Show the intro once per visit, and never to people who prefer less motion
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem('aravex-intro-seen') === '1';
+      sessionStorage.setItem('aravex-intro-seen', '1');
+    } catch {
+      // Storage is blocked; just play the intro.
+    }
+    if (seen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setSkipAnimation(true);
+      setLoading(false);
+      return;
+    }
+
     // Prevent background scrolling while loader is active
     document.body.style.overflow = 'hidden';
 
-    // Calibrated progress simulation synchronized with the 2.5s SVG animation
+    // Driven by the clock, so slow phones do not wait longer than fast ones
+    const start = performance.now();
     const interval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          return 100;
-        }
-        // Non-linear organic acceleration (~1.9s total)
-        const increment =
-          prev < 30
-            ? Math.floor(Math.random() * 4 + 2)
-            : prev < 75
-            ? Math.floor(Math.random() * 6 + 3)
-            : Math.floor(Math.random() * 5 + 2);
-
-        return Math.min(prev + increment, 100);
-      });
+      const next = Math.min(100, Math.round(((performance.now() - start) / INTRO_MS) * 100));
+      setProgress(next);
+      if (next >= 100) clearInterval(interval);
     }, 45);
 
     return () => {
@@ -67,8 +74,9 @@ export function PageLoader() {
           initial={{ opacity: 1 }}
           exit={{
             y: '-100%',
+            pointerEvents: 'none',
             transition: {
-              duration: 0.85,
+              duration: skipAnimation ? 0 : 0.85,
               ease: [0.76, 0, 0.24, 1], // Luxury cubic-bezier shutter exit
             },
           }}

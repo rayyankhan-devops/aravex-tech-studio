@@ -94,9 +94,10 @@ export default function ServicesPage() {
       <section className="pt-16 sm:pt-20 pb-8 sm:pb-10 border-b border-gray-200 dark:border-graphite/40 bg-white dark:bg-charcoal-900/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="CAPABILITIES & SERVICES"
-            title="Full-Spectrum Engineering Practice."
-            description="We engineer high-throughput web systems, offline POS software, autonomous AI agent pipelines, and secure cloud environments on AWS and GCP."
+            as="h1"
+            eyebrow="SERVICES"
+            title="Engineering Capabilities."
+            description="Custom web apps, offline POS, AI agents, and cloud infrastructure."
           />
 
           {/* Category Filter Pills - Premium Standalone Pill Strip */}
@@ -181,12 +182,12 @@ export default function ServicesPage() {
                           {service.title}
                         </h3>
 
-                        <p className="text-sm text-gray-700 dark:text-slate-300 leading-relaxed mb-6 font-normal">
+                        <p className="text-sm text-gray-700 dark:text-slate-300 leading-relaxed mb-5 line-clamp-2 font-normal">
                           {service.shortDescription}
                         </p>
 
-                        <div className="flex flex-wrap gap-1.5 mb-6">
-                          {service.technologies.slice(0, 3).map((tech) => (
+                        <div className="flex flex-wrap gap-1.5 mb-5">
+                          {service.technologies.slice(0, 2).map((tech) => (
                             <span
                               key={tech}
                               className="px-2.5 py-1 rounded-md text-xs font-mono bg-gray-100 dark:bg-charcoal-800 text-gray-800 dark:text-slate-300 border border-gray-200 dark:border-graphite/40 font-medium"

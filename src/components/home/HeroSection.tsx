@@ -38,7 +38,7 @@ export function HeroSection() {
       <div className="absolute inset-0 z-0 pointer-events-none">
         <Image
           src={BRAND_ASSETS.generated.heroCinema}
-          alt="ARAVEX Architectural Geometry"
+          alt=""
           fill
           priority
           className="object-cover object-center opacity-10 dark:opacity-25 scale-105 transition-all duration-1000"
@@ -121,7 +121,7 @@ export function HeroSection() {
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                <span>Amazon Technical Leadership</span>
+                <span>Ex-Amazon Technical Leadership</span>
               </div>
               <div className="flex items-center gap-2">
                 <Shield className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />

@@ -24,7 +24,7 @@ export const TESTIMONIALS_DATA: TestimonialItem[] = [
     projectTag: 'Aravex POS & Distributed Sync',
     clientType: 'Retail Group',
     quote:
-      'We rolled out Aravex POS across 14 supermarket branches. The offline-first architecture was a lifesaver — our cashier counters never stutter even during internet outages. Scanning speed and thermal receipt printing are instantaneous.',
+      'We rolled out Aravex POS across 14 branches. Offline mode keeps every counter fast even when the internet drops.',
     rating: 5,
     highlightMetric: '14 Stores • 0s Offline Downtime',
     avatarBg: 'from-emerald-600 to-teal-800',
@@ -39,7 +39,7 @@ export const TESTIMONIALS_DATA: TestimonialItem[] = [
     projectTag: 'AWS DevSecOps & Terraform IaC',
     clientType: 'Logistics',
     quote:
-      'Aravex overhauled our container deployment pipeline on AWS ECS with automated Trivy vulnerability scanning. Our deployment cycles dropped from 45 minutes of manual anxiety to 3 minutes of zero-downtime blue/green execution.',
+      'Aravex cut our AWS deployment time from 45 minutes to 3 minutes with zero downtime and automated security checks.',
     rating: 5,
     highlightMetric: '93% Faster CI/CD • 0 CVEs',
     avatarBg: 'from-slate-700 to-charcoal-900',
@@ -54,7 +54,7 @@ export const TESTIMONIALS_DATA: TestimonialItem[] = [
     projectTag: 'Aravex MediFlow EMR & Scheduling',
     clientType: 'Healthcare',
     quote:
-      'The clinic appointment and electronic prescription system designed by Aravex eliminated our daily waiting room chaos. Patients receive automated WhatsApp reminders, and our doctors can pull complete visit histories in two clicks.',
+      'Their appointment and EMR system removed our waiting-room delays with automated WhatsApp reminders and instant records.',
     rating: 5,
     highlightMetric: '70% Reduced Patient Wait Times',
     avatarBg: 'from-teal-700 to-cyan-900',
@@ -69,7 +69,7 @@ export const TESTIMONIALS_DATA: TestimonialItem[] = [
     projectTag: 'Autonomous AI Agents & RAG',
     clientType: 'Enterprise',
     quote:
-      'The multi-agent workflow engineered by Aravex handles 65% of our customer ticket resolutions without human escalation. What sets them apart is their obsession with schema validation — zero hallucinations, purely deterministic outputs.',
+      'The AI agent workflow resolves 65% of support tickets automatically with accurate, schema-verified answers.',
     rating: 5,
     highlightMetric: '65% Automated Ticket Resolution',
     avatarBg: 'from-blue-700 to-indigo-900',
@@ -84,7 +84,7 @@ export const TESTIMONIALS_DATA: TestimonialItem[] = [
     projectTag: 'Inventory & MIS Suite',
     clientType: 'Enterprise',
     quote:
-      'Tracking stock movements across 5 regional warehouses used to mean reconciling conflicting spreadsheets at 2 AM. Aravex MIS centralized our batch tracking, vendor purchase orders, and ledger reconciliation into one live screen.',
+      'Aravex MIS unified stock, purchase orders, and ledgers across all 5 warehouses into one real-time screen.',
     rating: 5,
     highlightMetric: '5 Warehouses • 100% Audit Accuracy',
     avatarBg: 'from-cyan-700 to-teal-900',
@@ -99,7 +99,7 @@ export const TESTIMONIALS_DATA: TestimonialItem[] = [
     projectTag: 'Resilient Next.js Architecture',
     clientType: 'SaaS Startup',
     quote:
-      'During our Black Friday traffic spike of 40,000 concurrent sessions, the decoupled Next.js and Redis session architecture built by Aravex held steady without a single dropped cart. Truly architectural engineering.',
+      'During 40,000 concurrent Black Friday shoppers, their Next.js and Redis architecture stayed fast without a single drop.',
     rating: 5,
     highlightMetric: '40k Concurrent Users • <50ms TTFB',
     avatarBg: 'from-emerald-700 to-slate-900',

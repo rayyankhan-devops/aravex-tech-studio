@@ -11,13 +11,13 @@ export function Badge({ status, className }: BadgeProps) {
   let badgeStyles = 'bg-charcoal-800 text-slate-300 border-charcoal-700';
 
   if (status === 'Live') {
-    badgeStyles = 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30';
+    badgeStyles = 'bg-charcoal-950/85 text-emerald-400 border-emerald-400/50';
   } else if (status === 'Demo') {
-    badgeStyles = 'bg-sky-500/10 text-sky-400 border-sky-500/30';
+    badgeStyles = 'bg-charcoal-950/85 text-sky-400 border-sky-400/50';
   } else if (status === 'In Development') {
-    badgeStyles = 'bg-amber-500/10 text-amber-400 border-amber-500/30';
+    badgeStyles = 'bg-charcoal-950/85 text-amber-400 border-amber-400/50';
   } else if (status === 'Planned') {
-    badgeStyles = 'bg-purple-500/10 text-purple-400 border-purple-500/30';
+    badgeStyles = 'bg-charcoal-950/85 text-purple-400 border-purple-400/50';
   }
 
   return (

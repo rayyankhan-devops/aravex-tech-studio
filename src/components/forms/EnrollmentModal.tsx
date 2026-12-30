@@ -21,6 +21,7 @@ import {
 import { CourseItem } from '@/types';
 import { MagneticButton } from '@/components/common/MagneticButton';
 import { PAYMENT_ACCOUNTS, PaymentAccount } from '@/lib/paymentConfig';
+import { prepareReceipt, revealAlert } from '@/lib/receiptUpload';
 
 interface EnrollmentModalProps {
   course: CourseItem | null;
@@ -46,6 +47,7 @@ export function EnrollmentModal({ course, isOpen, onClose }: EnrollmentModalProp
   const [screenshotFile, setScreenshotFile] = useState<File | null>(null);
   const [screenshotPreview, setScreenshotPreview] = useState<string | null>(null);
   const [screenshotBase64, setScreenshotBase64] = useState<string>('');
+  const [screenshotName, setScreenshotName] = useState('');
   const [transactionId, setTransactionId] = useState('');
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -84,24 +86,17 @@ export function EnrollmentModal({ course, isOpen, onClose }: EnrollmentModalProp
   };
 
   // File handling for the Dropbox
-  const processSelectedFile = (file: File) => {
+  const processSelectedFile = async (file: File) => {
     setErrorMsg(null);
-
-    // Limit to 10MB
-    if (file.size > 10 * 1024 * 1024) {
-      setErrorMsg('Payment receipt file must be under 10MB.');
-      return;
+    try {
+      const receipt = await prepareReceipt(file);
+      setScreenshotFile(file);
+      setScreenshotName(receipt.name);
+      setScreenshotBase64(receipt.dataUrl);
+      setScreenshotPreview(receipt.dataUrl);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'We could not read that file. Please try another.');
     }
-
-    setScreenshotFile(file);
-
-    const reader = new FileReader();
-    reader.onload = () => {
-      const result = reader.result as string;
-      setScreenshotPreview(result);
-      setScreenshotBase64(result);
-    };
-    reader.readAsDataURL(file);
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -142,7 +137,7 @@ export function EnrollmentModal({ course, isOpen, onClose }: EnrollmentModalProp
     }
   };
 
-  // Step 2: Submit Enrollment & Payment Proof to Google Sheets
+  // Step 2: Submit enrollment and payment proof
   const handleFinalSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
@@ -169,7 +164,7 @@ export function EnrollmentModal({ course, isOpen, onClose }: EnrollmentModalProp
           courseDuration: course.duration,
           transactionId: transactionId.trim() || undefined,
           screenshotBase64: screenshotBase64,
-          screenshotName: screenshotFile ? screenshotFile.name : `${formData.fullName.replace(/\s+/g, '_')}_receipt.png`,
+          screenshotName: screenshotName || 'receipt.png',
         }),
       });
 
@@ -261,7 +256,7 @@ export function EnrollmentModal({ course, isOpen, onClose }: EnrollmentModalProp
               </div>
 
               {errorMsg && (
-                <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-400 text-xs flex items-center gap-2 font-medium">
+                <div ref={revealAlert} role="alert" className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-400 text-xs flex items-center gap-2 font-medium">
                   <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{errorMsg}</span>
                 </div>
@@ -370,12 +365,12 @@ export function EnrollmentModal({ course, isOpen, onClose }: EnrollmentModalProp
                   Pay Fee &amp; Upload Receipt
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-600 dark:text-slate-300 mt-1">
-                  Transfer <strong className="text-emerald-600 dark:text-emerald-400">{course.feePKR}</strong> for <strong>{course.title}</strong>, then drop your payment screenshot below to be saved to Google Sheet.
+                  Transfer <strong className="text-emerald-600 dark:text-emerald-400">{course.feePKR}</strong> for <strong>{course.title}</strong>, then add your payment screenshot below.
                 </p>
               </div>
 
               {errorMsg && (
-                <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-400 text-xs flex items-center gap-2 font-medium">
+                <div ref={revealAlert} role="alert" className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-400 text-xs flex items-center gap-2 font-medium">
                   <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{errorMsg}</span>
                 </div>
@@ -501,7 +496,7 @@ export function EnrollmentModal({ course, isOpen, onClose }: EnrollmentModalProp
               <div className="flex flex-col gap-2">
                 <label className="text-sm font-semibold text-gray-900 dark:text-gray-100 flex items-center justify-between">
                   <span>Upload Payment Screenshot <span className="text-rose-500 font-bold">*</span></span>
-                  <span className="text-xs font-sans text-gray-500 dark:text-slate-400 font-normal">PNG, JPG, WEBP (Max 10MB)</span>
+                  <span className="text-xs font-sans text-gray-500 dark:text-slate-400 font-normal">PNG, JPG, WEBP, PDF (PDF up to 3 MB)</span>
                 </label>
 
                 <input
@@ -539,12 +534,18 @@ export function EnrollmentModal({ course, isOpen, onClose }: EnrollmentModalProp
                     <div className="flex items-center gap-3.5 overflow-hidden">
                       {/* Thumbnail Preview */}
                       <div className="relative w-16 h-16 rounded-xl overflow-hidden border border-emerald-500/30 bg-black/20 shrink-0">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={screenshotPreview}
-                          alt="Payment Screenshot Preview"
-                          className="w-full h-full object-cover"
-                        />
+                        {screenshotFile?.type === 'application/pdf' ? (
+                          <span className="w-full h-full flex items-center justify-center text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                            PDF
+                          </span>
+                        ) : (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={screenshotPreview}
+                            alt="Payment Screenshot Preview"
+                            className="w-full h-full object-cover"
+                          />
+                        )}
                       </div>
                       <div className="overflow-hidden">
                         <div className="flex items-center gap-2">
@@ -611,7 +612,7 @@ export function EnrollmentModal({ course, isOpen, onClose }: EnrollmentModalProp
                   {loading ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Uploading to Google Sheet...</span>
+                      <span>Sending...</span>
                     </>
                   ) : (
                     <>
@@ -633,7 +634,7 @@ export function EnrollmentModal({ course, isOpen, onClose }: EnrollmentModalProp
 
               <div className="space-y-1">
                 <span className="text-xs font-sans font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20">
-                  Data Stored in Google Sheet
+                  Enrollment received
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-bold text-gray-950 dark:text-white pt-2">
                   Enrollment &amp; Payment Submitted!

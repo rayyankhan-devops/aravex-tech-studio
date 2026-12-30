@@ -93,7 +93,7 @@ export function TrainingSection() {
             <div className="lg:col-span-7 flex flex-col gap-5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                <span>Affordable Technology Education: PKR 1,000 – 2,000 / Month</span>
+                <span>Affordable Technology Education: PKR 7,000 / Month</span>
               </div>
 
               <h3 className="text-3xl sm:text-4xl font-black text-gray-950 dark:text-white tracking-tight">

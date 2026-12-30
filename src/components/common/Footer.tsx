@@ -21,9 +21,9 @@ export function Footer() {
   return (
     <footer className="relative bg-[#F0F0EB] dark:bg-charcoal-950 text-charcoal-900 dark:text-warmWhite border-t border-gray-200 dark:border-graphite/40 overflow-hidden transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10 lg:gap-8 pb-12 border-b border-gray-200 dark:border-graphite/40">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.6fr] gap-10 lg:gap-6 pb-12 border-b border-gray-200 dark:border-graphite/40">
           {/* Brand Column */}
-          <div className="lg:col-span-2 flex flex-col gap-5">
+          <div className="flex flex-col gap-5">
             <Link href="/" className="inline-block relative h-11 sm:h-12 w-52 sm:w-60">
               <Image
                 src={BRAND_ASSETS.horizontal.forDarkTheme}
@@ -219,7 +219,7 @@ export function Footer() {
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                <a href={`mailto:${COMPANY_INFO.contact.email}`} className="hover:underline font-semibold text-gray-950 dark:text-white">
+                <a href={`mailto:${COMPANY_INFO.contact.email}`} className="min-w-0 [overflow-wrap:anywhere] hover:underline font-semibold text-gray-950 dark:text-white">
                   {COMPANY_INFO.contact.email}
                 </a>
               </div>

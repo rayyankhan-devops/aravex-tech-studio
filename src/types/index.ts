@@ -42,6 +42,7 @@ export interface ProductItem {
   targetAudience: string;
   iconName?: string;
   image?: string;
+  imageAlt?: string;
   features: string[];
   specs: {
     database?: string;

@@ -12,6 +12,13 @@
   NODE_VERSION = "20"
   NPM_FLAGS = "--legacy-peer-deps"
 
+# Payment receipts were once saved under /uploads. Never serve that folder.
+[[redirects]]
+  from = "/uploads/*"
+  to = "/404"
+  status = 404
+  force = true
+
 # Security & Privacy Headers
 [[headers]]
   for = "/*"

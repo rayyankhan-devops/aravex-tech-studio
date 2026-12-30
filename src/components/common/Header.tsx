@@ -40,6 +40,17 @@ export function Header() {
     setMobileMenuOpen(false);
   }, [pathname]);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const closeOnEscape = (e: KeyboardEvent) => e.key === 'Escape' && setMobileMenuOpen(false);
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [mobileMenuOpen]);
+
   const isLight = mounted && theme === 'light';
 
   return (
@@ -85,7 +96,7 @@ export function Header() {
           </Link>
 
           {/* Highlighted Desktop Navigation Capsule */}
-          <div className="hidden lg:flex absolute left-1/2 -translate-x-1/2 items-center justify-center z-10 pointer-events-none">
+          <div className="hidden xl:flex absolute left-1/2 -translate-x-1/2 items-center justify-center z-10 pointer-events-none">
             <nav className="pointer-events-auto inline-flex items-center gap-1 p-1.5 rounded-full bg-white/95 dark:bg-charcoal-900/95 backdrop-blur-2xl border border-gray-200/90 dark:border-graphite/80 ring-1 ring-emerald-500/25 dark:ring-emerald-400/30 shadow-[0_4px_24px_-4px_rgba(16,185,129,0.18)] dark:shadow-[0_4px_24px_-4px_rgba(16,185,129,0.25)]">
               {NAV_LINKS.map((link) => {
                 const isActive = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href));
@@ -113,23 +124,21 @@ export function Header() {
           </div>
 
           {/* Action CTAs & Controls */}
-          <div className="hidden sm:flex items-center gap-2.5 xl:gap-3 shrink-0 z-10">
+          <div className="flex items-center gap-2 sm:gap-2.5 xl:gap-3 shrink-0 z-10">
             <ThemeToggle />
-            <div className="relative p-[1px] rounded-full bg-gradient-to-r from-emerald-500/40 via-emerald-400/20 to-emerald-500/40 shadow-sm">
+            <div className="hidden sm:block relative p-[1px] rounded-full bg-gradient-to-r from-emerald-500/40 via-emerald-400/20 to-emerald-500/40 shadow-sm">
               <MagneticButton href="/contact" size="sm" variant="primary">
                 <span className="whitespace-nowrap font-bold">Start a Project</span>
                 <ArrowUpRight className="w-3.5 h-3.5 shrink-0 ml-1" />
               </MagneticButton>
             </div>
-          </div>
 
-          {/* Mobile Menu Button */}
-          <div className="flex items-center gap-2 sm:hidden z-10">
-            <ThemeToggle />
+            {/* Menu button: phones, tablets and small laptops */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle Navigation Menu"
-              className="w-10 h-10 rounded-full inline-flex items-center justify-center bg-white dark:bg-charcoal-800 border border-gray-300 dark:border-graphite/50 text-charcoal-900 dark:text-slate-light shadow-sm"
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileMenuOpen}
+              className="xl:hidden w-10 h-10 rounded-full inline-flex items-center justify-center bg-white dark:bg-charcoal-800 border border-gray-300 dark:border-graphite/50 text-charcoal-900 dark:text-slate-light shadow-sm"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -145,7 +154,7 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] as const }}
-            className="fixed inset-0 z-40 bg-white dark:bg-charcoal-950 flex flex-col justify-between pt-24 pb-8 px-6 sm:hidden"
+            className="fixed inset-0 z-40 bg-white dark:bg-charcoal-950 flex flex-col justify-between gap-6 overflow-y-auto overscroll-contain pt-24 pb-8 px-6 sm:px-10 xl:hidden"
           >
             <div className="flex flex-col gap-4">
               <p className="font-sans text-xs tracking-wider uppercase font-bold text-gray-400 dark:text-slate-muted">Navigation</p>
@@ -156,6 +165,7 @@ export function Header() {
                     <Link
                       key={link.name}
                       href={link.href}
+                      onClick={() => setMobileMenuOpen(false)}
                       className={cn(
                         'text-2xl font-semibold py-2 transition-colors border-b border-gray-100 dark:border-graphite/30 flex items-center justify-between',
                         isActive

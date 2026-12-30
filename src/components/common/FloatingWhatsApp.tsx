@@ -13,7 +13,7 @@ export function FloatingWhatsApp() {
   return (
     <aside
       aria-label="WhatsApp Contact"
-      className="fixed bottom-6 left-6 z-50 flex items-center gap-3 pointer-events-auto select-none"
+      className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-30 flex items-center gap-3 pointer-events-auto select-none"
     >
       {/* Floating WhatsApp Action Anchor Link (Docked on Left) */}
       <motion.a
@@ -22,12 +22,12 @@ export function FloatingWhatsApp() {
         rel="noopener noreferrer"
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.95 }}
-        className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white flex items-center justify-center shadow-[0_8px_30px_rgb(37,211,102,0.4)] border-2 border-white dark:border-charcoal-900 transition-all cursor-pointer shrink-0"
+        className="relative w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white flex items-center justify-center shadow-[0_8px_30px_rgb(37,211,102,0.4)] border-2 border-white dark:border-charcoal-900 transition-all cursor-pointer shrink-0"
         aria-label="Open WhatsApp conversation with Aravex Tech Studio"
       >
         {/* Breathing Radar Ripple Animation */}
         <span className="absolute inset-0 rounded-full bg-[#25D366] animate-ping opacity-25 pointer-events-none" />
-        <WhatsAppIcon className="w-7 h-7 sm:w-8 sm:h-8" />
+        <WhatsAppIcon className="w-6 h-6 sm:w-8 sm:h-8" />
       </motion.a>
 
       {/* Subtle Tooltip Pill (Floats to the right of the button) */}

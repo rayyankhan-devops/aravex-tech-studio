@@ -153,6 +153,13 @@ async function sendToGoogleSheetWebhook(payload: {
         } catch {
           parsed = { text };
         }
+        // Apps Script answers 200 even when the script itself failed.
+        const failed =
+          parsed.success === false ||
+          parsed.status === 'error' ||
+          parsed.result === 'error' ||
+          /^\s*<(!doctype|html)/i.test(text);
+        if (failed) throw new Error('The Google Sheet script reported an error.');
         console.log(`[Google Sheets] Successfully synced ${payload.type} row to Google Sheet:`, parsed);
         return { success: true, syncedToGoogleSheet: true, response: parsed };
       } else {
@@ -165,7 +172,8 @@ async function sendToGoogleSheetWebhook(payload: {
     console.warn('[Google Sheets] GOOGLE_SHEET_WEBHOOK_URL is not configured in .env.local. Storing locally.');
   }
 
-  // Fallback: save to local json file in project directory so no data is ever lost
+  // Fallback: save to a local file. Live hosts have a read-only disk, so this can fail too.
+  let savedLocally = false;
   try {
     const dataDir = path.join(process.cwd(), 'data');
     if (!fs.existsSync(dataDir)) {
@@ -189,14 +197,14 @@ async function sendToGoogleSheetWebhook(payload: {
     });
 
     fs.writeFileSync(filePath, JSON.stringify(existing, null, 2), 'utf8');
+    savedLocally = true;
     console.log(`[Google Sheets Fallback] Record successfully saved to ${filePath}`);
   } catch (fsErr) {
     console.error('[Google Sheets Fallback] Could not write to local JSON:', fsErr);
   }
 
   return {
-    success: true,
+    success: savedLocally,
     syncedToGoogleSheet: false,
-    message: 'Submission recorded locally. Configure GOOGLE_SHEET_WEBHOOK_URL in .env.local to stream directly to Google Sheet.',
   };
 }

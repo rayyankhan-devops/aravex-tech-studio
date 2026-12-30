@@ -28,10 +28,10 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
       description: product.description,
       images: [
         {
-          url: product.image || '/assets/generated/pos-terminal.png',
-          width: 1200,
-          height: 630,
-          alt: product.title,
+          url: product.image || '/images/products/point-of-sale.jpg',
+          width: 1600,
+          height: 900,
+          alt: product.imageAlt || product.title,
         },
       ],
     },
@@ -64,7 +64,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       availability: 'https://schema.org/InStock',
       seller: {
         '@type': 'Organization',
-        name: 'Antigravity',
+        name: 'ARAVEX TECH STUDIO',
         url: siteUrl,
       },
     },

@@ -70,9 +70,10 @@ export default function WorkPage() {
       <section className="pt-16 sm:pt-20 pb-8 sm:pb-10 border-b border-gray-200 dark:border-graphite/40 bg-white dark:bg-charcoal-900/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
+            as="h1"
             eyebrow="CASE STUDIES"
-            title="Selected Engineering Partnerships."
-            description="Production software, automated cloud pipelines, offline-first POS systems, and AI architectures engineered by Aravex Tech Studio."
+            title="Selected Engineering Work."
+            description="Production software, cloud pipelines, offline POS, and AI systems."
           />
 
           {/* Filter Pills - Premium Standalone Pill Strip */}
@@ -168,12 +169,12 @@ export default function WorkPage() {
                           {project.title}
                         </h3>
 
-                        <p className="text-sm sm:text-base text-gray-700 dark:text-slate-200 leading-relaxed mb-6 font-normal">
+                        <p className="text-sm text-gray-700 dark:text-slate-200 leading-relaxed mb-5 line-clamp-2 font-normal">
                           {project.summary}
                         </p>
 
-                        <div className="flex flex-col gap-2 pt-2 border-t border-gray-100 dark:border-graphite/30 mb-6">
-                          {project.keyHighlights.slice(0, 3).map((highlight) => (
+                        <div className="flex flex-col gap-2 pt-2 border-t border-gray-100 dark:border-graphite/30 mb-5">
+                          {project.keyHighlights.slice(0, 2).map((highlight) => (
                             <div key={highlight} className="flex items-center gap-2 text-sm text-gray-700 dark:text-slate-300">
                               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                               <span>{highlight}</span>

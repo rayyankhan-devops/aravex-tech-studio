@@ -117,7 +117,9 @@ export default function ProductsPage() {
 
           <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-semibold">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>{PRODUCTS_DATA.length} Commercial Platforms</span>
+            <span>
+              {PRODUCTS_DATA.length} <span className="hidden sm:inline">Commercial </span>Platforms
+            </span>
           </div>
         </div>
       </nav>
@@ -148,7 +150,7 @@ export default function ProductsPage() {
             </h1>
 
             <p className="mt-3 text-base sm:text-lg text-gray-600 dark:text-slate-300 leading-relaxed font-normal">
-              Production-tested business software with offline durability, fast hardware integration, and complete data ownership.
+              Ready-to-deploy business software with offline support and full ownership.
             </p>
           </div>
 
@@ -160,15 +162,11 @@ export default function ProductsPage() {
             </div>
             <div className="flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-              <span>Thermal Printer &amp; Barcode Support</span>
+              <span>Thermal &amp; Barcode Support</span>
             </div>
             <div className="flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-              <span>24h Remote Setup SLA</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-              <span>PayFast &amp; Bank Verified</span>
+              <span>24h Setup</span>
             </div>
           </div>
 
@@ -236,14 +234,15 @@ export default function ProductsPage() {
                   >
                     <div>
                       {/* Clean Product Visual Preview */}
-                      <div className="relative h-48 -mx-6 -mt-6 mb-6 overflow-hidden border-b border-gray-200 dark:border-graphite/50 bg-charcoal-950">
+                      <div className="relative aspect-video -mx-6 -mt-6 mb-6 overflow-hidden border-b border-gray-200 dark:border-graphite/50 bg-charcoal-950">
                         <Image
                           src={imageSrc}
-                          alt={product.title}
+                          alt={product.imageAlt || product.title}
                           fill
+                          sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                           className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
 
                         {/* Status Badge */}
                         <div className="absolute top-3 left-3">
@@ -290,7 +289,7 @@ export default function ProductsPage() {
                     </div>
 
                     {/* Action Bar (Strictly NO 30k shown outside the modal box) */}
-                    <div className="pt-4 border-t border-gray-200 dark:border-graphite/40 flex items-center justify-between gap-2">
+                    <div className="pt-4 border-t border-gray-200 dark:border-graphite/40 flex flex-wrap items-center justify-between gap-2">
                       <div className="inline-flex items-center gap-1.5 shrink-0">
                         <button
                           onClick={() => setModalState({ product, mode: 'buy' })}

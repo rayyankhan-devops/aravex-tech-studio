@@ -125,9 +125,6 @@ export function IntroStatement() {
                 Unified in One Studio.
               </span>
             </h2>
-            <p className="mt-3 sm:mt-4 text-sm sm:text-base md:text-lg text-gray-600 dark:text-slate-300 max-w-2xl leading-relaxed">
-              We bridge software engineering, autonomous AI, cloud infrastructure, ready-to-deploy enterprise systems, and automated DevOps into a high-velocity, synchronized practice.
-            </p>
           </div>
         </div>
       </div>
@@ -198,23 +195,9 @@ export function IntroStatement() {
                   </div>
 
                   {/* Editorial Description */}
-                  <p className="text-xs sm:text-sm text-gray-600 dark:text-slate-300 leading-relaxed font-normal mb-4">
+                  <p className="text-xs sm:text-sm text-gray-600 dark:text-slate-300 leading-relaxed font-normal">
                     {p.desc}
                   </p>
-                </div>
-
-                {/* Bottom Tech Pills */}
-                <div className="pt-3 border-t border-gray-200/80 dark:border-graphite/40">
-                  <div className="flex flex-wrap gap-1.5">
-                    {p.chips.map((chip) => (
-                      <span
-                        key={chip}
-                        className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-white/90 dark:bg-charcoal-900 border border-gray-200 dark:border-graphite/50 text-gray-700 dark:text-slate-300 font-medium"
-                      >
-                        {chip}
-                      </span>
-                    ))}
-                  </div>
                 </div>
               </div>
             );

@@ -53,7 +53,7 @@ export const WORK_DATA: ProjectItem[] = [
     category: 'Custom Systems & Embedded Hardware',
     year: '2026',
     iconName: 'Store',
-    image: '/assets/generated/Modern Café POS Checkout Station.png',
+    image: '/assets/generated/modern-cafe-pos-checkout.png',
     summary:
       'High-speed point-of-sale engine powering 14 supermarket branches with sub-second barcode lookups, direct thermal ESC/POS receipt generation, and zero-latency offline buffering.',
     challenge:

@@ -7,6 +7,8 @@ interface SectionHeadingProps {
   description?: string;
   align?: 'left' | 'center';
   className?: string;
+  /** Use "h1" for the main title of a page. */
+  as?: 'h1' | 'h2';
 }
 
 export function SectionHeading({
@@ -15,6 +17,7 @@ export function SectionHeading({
   description,
   align = 'left',
   className,
+  as: Heading = 'h2',
 }: SectionHeadingProps) {
   return (
     <div
@@ -33,9 +36,9 @@ export function SectionHeading({
         </div>
       )}
 
-      <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-gray-950 dark:text-white leading-[1.15]">
+      <Heading className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-gray-950 dark:text-white leading-[1.15]">
         {title}
-      </h2>
+      </Heading>
 
       {description && (
         <p className="mt-4 text-base sm:text-lg text-gray-700 dark:text-slate-200 max-w-2xl leading-relaxed font-normal">

@@ -1,9 +1,9 @@
-# Antigravity (ARAVEX TECH STUDIO) — Official Knowledge Base & System Index
+# ARAVEX TECH STUDIO — Official Knowledge Base & System Index
 
-> Antigravity is a premier software engineering studio specializing in high-reliability Point of Sale (POS) systems, autonomous AI agent architectures, cloud infrastructure (AWS/GCP), and full-stack Next.js web applications.
+> ARAVEX TECH STUDIO is a premier software engineering studio specializing in high-reliability Point of Sale (POS) systems, autonomous AI agent architectures, cloud infrastructure (AWS/GCP), and full-stack Next.js web applications.
 
 ## Quick Facts & Knowledge Graph
-- **Studio Name**: Antigravity (also operating as ARAVEX TECH STUDIO)
+- **Studio Name**: ARAVEX TECH STUDIO
 - **Primary Domain**: https://aravextechstudio.com
 - **Core Specialization**: Offline-first Point of Sale (POS) software, AI agents & workflow automation, cloud DevSecOps, Next.js web applications, and professional tech training.
 - **Headquarters**: Peshawar City, Khyber Pakhtunkhwa, Pakistan (Global remote delivery)
@@ -13,41 +13,75 @@
 ## Ready-to-Deploy Commercial Software Products
 Each system comes with full uncompiled source code, perpetual commercial usage rights, and complete database migrations:
 
-1. **Aravex POS (Supermarket & Retail Point of Sale)**
-   - URL: https://aravextechstudio.com/products/pos-system
-   - Platform: Electron Desktop, Android POS & Web Cloud Sync
+1. **Aravex POS**
+   - URL: https://aravextechstudio.com/products/point-of-sale
+   - Summary: Fast retail billing with offline durability and hardware support.
+   - Platform: Desktop
    - License Price: PKR 30,000 ($105 USD) one-time buy
-   - Key Features: Offline-first SQLite local engine, 0s latency barcode scanning, ESC/POS 80mm/58mm thermal receipt printing, multi-counter synchronization, automated cash drawer triggers, and real-time stock alerts.
+   - Key Features: Sub-second barcode scanning & quick hotkey billing; 100% offline functionality with automatic cloud sync; Direct ESC/POS thermal printer & cash drawer support; Split payments: Cash, Card, QR, and Store Credit; Daily sales summaries, shift closing, and inventory tracking
 
-2. **Aravex Pharma (Pharmacy Management & Expiry Control)**
-   - URL: https://aravextechstudio.com/products/pharmacy-pos
-   - Platform: Cloud Web & Local Windows/macOS Desktop
+2. **Aravex Inventory**
+   - URL: https://aravextechstudio.com/products/inventory-mis
+   - Summary: Multi-warehouse stock tracking, purchase orders, and ledger reports.
+   - Platform: Cross-Platform
    - License Price: PKR 30,000 ($105 USD) one-time buy
-   - Key Features: Automated batch expiry tracking, formula/generic drug substitution search, narcotic/prescription sales logging, supplier credit & returns ledger, and low-margin alerts.
+   - Key Features: Multi-warehouse stock transfers & bin tracking; Batch numbers & expiry alerts with early warnings; Purchase order cycles with supplier price history; Automated landed cost & profit margin calculations; Stock adjustment audit trails and damage write-offs
 
-3. **Aravex Dine (Restaurant & Cafe POS with Kitchen Display)**
-   - URL: https://aravextechstudio.com/products/restaurant-pos
-   - Platform: Touch POS Terminal, Waiter Tablet App & Kitchen Display (KDS)
+3. **Aravex School MIS**
+   - URL: https://aravextechstudio.com/products/school-management
+   - Summary: Campus administration, student admissions, attendance, and fee billing.
+   - Platform: Web
    - License Price: PKR 30,000 ($105 USD) one-time buy
-   - Key Features: Interactive floor/table layout manager, wireless waiter tablet order entry, real-time Kitchen Order Ticket (KOT) printing & KDS screen routing, recipe ingredient inventory deduction, and split-bill cashier settlement.
+   - Key Features: Digital admissions, student records, and document archives; Automated fee vouchers with 1Link / bank barcode scanning; Biometric & RFID student attendance with SMS alerts; Exam gradebooks, GPA calculations, and report cards; Staff payroll, teacher schedules, and parent portal
 
-4. **Aravex Invoicely (B2B Billing, GST/VAT & Ledger System)**
+4. **Aravex LMS**
+   - URL: https://aravextechstudio.com/products/learning-management
+   - Summary: Online courses, video streaming, quizzes, and automated certificates.
+   - Platform: Web
+   - License Price: PKR 30,000 ($105 USD) one-time buy
+   - Key Features: Modular curriculum builder for video, audio, and PDF courses; Secure video streaming with adaptive playback; Automated quizzes and student progression tracking; Verifiable digital certificates with QR code verification; Discussion forums and mentor code reviews
+
+5. **Aravex Libri**
+   - URL: https://aravextechstudio.com/products/library-management
+   - Summary: Barcode book issues, ISBN cataloging, and late fee tracking.
+   - Platform: Desktop
+   - License Price: PKR 30,000 ($105 USD) one-time buy
+   - Key Features: ISBN barcode scanning for instant book cataloging; Dewey Decimal & Library of Congress classification; Member card issuance with quick issue/return tracking; Automated reminders for overdue books and fees; Patron search terminal and digital PDF archives
+
+6. **Aravex TimeTrack**
+   - URL: https://aravextechstudio.com/products/attendance-management
+   - Summary: Biometric employee attendance, shift rosters, and payroll exports.
+   - Platform: Cross-Platform
+   - License Price: PKR 30,000 ($105 USD) one-time buy
+   - Key Features: Direct network sync with ZKTeco and Hikvision biometric devices; Multi-branch employee tracking on a single dashboard; Flexible shift rosters: day, night, rotational, and grace times; Automated overtime calculations and late deductions; 1-click export formatted for salary payroll software
+
+7. **Aravex Workspace**
+   - URL: https://aravextechstudio.com/products/office-management
+   - Summary: IT asset tracking, petty cash management, and internal requests.
+   - Platform: Web
+   - License Price: PKR 30,000 ($105 USD) one-time buy
+   - Key Features: Company IT and fixed asset register with QR asset tags; Petty cash disbursement requests with receipt uploads; Internal IT and maintenance ticket desk with SLAs; Vendor contracts, renewal reminders, and records; Digital visitor passes with security gate QR verification
+
+8. **Aravex Invoicely**
    - URL: https://aravextechstudio.com/products/billing-invoicing
-   - Platform: Cloud SaaS & Self-Hosted On-Premise Docker
+   - Summary: Professional PDF invoices, payment links, and accounts receivable.
+   - Platform: Web
    - License Price: PKR 30,000 ($105 USD) one-time buy
-   - Key Features: Multi-currency invoice generation, GST/sales tax compliance, PDF generation, recurring client retainers, partial payment tracking, and automated payment receipt logging.
+   - Key Features: Branded PDF invoices with automated tax calculations; Recurring retainer and milestone billing; PayFast, bank wire, and online payment support; Automated email and WhatsApp payment reminders; Client portal for viewing invoice history and receipts
 
-5. **Aravex Flow (Multi-Store Warehouse & Inventory Management)**
-   - URL: https://aravextechstudio.com/products/warehouse-inventory
-   - Platform: Cloud Web & Mobile Barcode Scanner PDA
-   - License Price: PKR 30,000 ($105 USD) one-time buy
-   - Key Features: Multi-warehouse transfer slips, bin/aisle barcode scanning, reorder point automation, supplier Purchase Order (PO) workflows, and stock discrepancy audit logs.
-
-6. **Aravex Clinic (Doctor OPD & Medical Practice Management)**
+9. **Aravex MediFlow**
    - URL: https://aravextechstudio.com/products/clinic-management
-   - Platform: Web App & Mobile Physician Dashboard
+   - Summary: Patient appointments, digital records (EMR), and prescription printing.
+   - Platform: Web
    - License Price: PKR 30,000 ($105 USD) one-time buy
-   - Key Features: Patient appointment queuing, electronic prescription generator with dosage templates, patient medical history vault, and daily clinic cash collection reports.
+   - Key Features: Doctor appointment calendar with patient token queues; Electronic Medical Records (EMR) with previous visit history; Fast prescription generator with dosage autocomplete; Automated SMS & WhatsApp appointment confirmations; Clinic fee collection and daily revenue summaries
+
+10. **Aravex DineOS**
+   - URL: https://aravextechstudio.com/products/restaurant-management
+   - Summary: Floor table management, kitchen tickets (KOT), and quick billing.
+   - Platform: Cross-Platform
+   - License Price: PKR 30,000 ($105 USD) one-time buy
+   - Key Features: Interactive dining floor plan with live table status; Waiter tablet ordering directly sent to the kitchen; Kitchen Display System (KDS) and thermal ticket printing; Order modifiers (spice level, extra toppings, special notes); Fast split-bill calculations and daily sales reports
 
 ## Engineering & Technology Stack
 - **Front-End**: Next.js 15 App Router, React 19, TypeScript, Tailwind CSS, Framer Motion.

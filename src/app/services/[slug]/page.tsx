@@ -58,7 +58,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
     description: service.shortDescription || service.fullDescription,
     provider: {
       '@type': 'Organization',
-      name: 'Antigravity',
+      name: 'ARAVEX TECH STUDIO',
       url: siteUrl,
     },
     areaServed: {

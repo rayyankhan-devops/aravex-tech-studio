@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { InternshipTrack } from '@/data/internships';
 import { WhatsAppIcon } from '@/components/common/SocialIcons';
+import { revealAlert } from '@/lib/receiptUpload';
 
 interface UnpaidInternshipModalProps {
   track: InternshipTrack | null;
@@ -118,7 +119,7 @@ export function UnpaidInternshipModal({ track, isOpen, onClose }: UnpaidInternsh
         initial={{ opacity: 0, scale: 0.96, y: 12 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.96, y: 12 }}
-        className="relative w-full max-w-2xl bg-white dark:bg-charcoal-900 border border-gray-200 dark:border-graphite/50 rounded-3xl shadow-2xl overflow-hidden my-auto"
+        className="relative w-full max-w-2xl bg-white dark:bg-charcoal-900 border border-gray-200 dark:border-graphite/50 rounded-3xl shadow-2xl overflow-hidden my-auto [@media(min-height:640px)]:flex [@media(min-height:640px)]:flex-col [@media(min-height:640px)]:max-h-[calc(100dvh-1.5rem)]"
       >
         {/* Header */}
         <div className="p-6 border-b border-gray-100 dark:border-graphite/40 bg-gradient-to-r from-charcoal-900/5 via-slate-500/5 to-transparent relative">
@@ -159,9 +160,9 @@ export function UnpaidInternshipModal({ track, isOpen, onClose }: UnpaidInternsh
         </div>
 
         {/* Modal Body */}
-        <div className="p-6 max-h-[75vh] overflow-y-auto no-scrollbar">
+        <div className="p-6 max-h-[75vh] overflow-y-auto overscroll-contain [@media(min-height:640px)]:max-h-none [@media(min-height:640px)]:flex-1 [@media(min-height:640px)]:min-h-0 no-scrollbar">
           {errorMsg && (
-            <div className="mb-5 p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-400 text-xs sm:text-sm flex items-start gap-2.5">
+            <div ref={revealAlert} role="alert" className="mb-5 p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-400 text-xs sm:text-sm flex items-start gap-2.5">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{errorMsg}</span>
             </div>
@@ -341,7 +342,7 @@ export function UnpaidInternshipModal({ track, isOpen, onClose }: UnpaidInternsh
 
               <div className="pt-2">
                 <a
-                  href={`https://wa.me/+923249906944?text=Hello%20Aravex%2C%20I%20have%20submitted%20my%20Merit%20Internship%20application%20for%20${encodeURIComponent(track.title)}.%20Ref%3A%20${applicationId}`}
+                  href={`https://wa.me/923249906944?text=Hello%20Aravex%2C%20I%20have%20submitted%20my%20Merit%20Internship%20application%20for%20${encodeURIComponent(track.title)}.%20Ref%3A%20${applicationId}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs sm:text-sm shadow-md transition-all hover:scale-[1.02]"
